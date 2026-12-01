@@ -1,0 +1,200 @@
+import type { CheckInMode, ConnectionState, ReaderSettings, SettingsPatch } from "@shared/contract.js";
+
+export type Transport = "usb" | "ble";
+
+export interface AppSettings {
+  serverUrl: string;
+  token: string;
+  transport: Transport;
+  name: string;
+}
+
+export interface Status {
+  running: boolean;
+  server: boolean;
+  state: ConnectionState;
+  reads: number;
+  mode: CheckInMode;
+  settings: ReaderSettings | null;
+  settingsError: { key: string; error: string } | null;
+}
+
+/** Một thẻ trong danh sách tab Quét, gộp theo EPC (giống TagRow trong src/electron/main.ts). */
+export interface TagRow {
+  epc: string;
+  tid: string;
+  user: string;
+  rssi: number | null;
+  /** Kill + access password (16 hex), rỗng nếu chưa đọc được. */
+  reserved: string;
+  count: number;
+  lastSeen: number;
+}
+
+// ---------- Concery (ADMIN_API.md), thời gian là chuỗi ISO giờ UTC ----------
+
+export type CardStatus = "unclaimed" | "active" | "revoked";
+
+export interface ConceryCard {
+  id: number;
+  tid: string;
+  epc_identity: string;
+  epc_written: boolean;
+  status: CardStatus;
+  user_id: number | null;
+  linked_at: string | null;
+  revoked_at: string | null;
+}
+
+export interface ConceryUser {
+  id: number;
+  name: string;
+  phone: string;
+  email: string;
+  inside: boolean;
+  active_card: ConceryCard | null;
+}
+
+export interface ConceryUserDetail {
+  user: Pick<ConceryUser, "id" | "name" | "phone" | "email">;
+  inside: boolean;
+  cards: ConceryCard[];
+  checkins: { id: number; card_id: number; direction: "in" | "out"; device_id: string; at: string }[];
+}
+
+export interface ConceryCheckin {
+  id: number;
+  direction: "in" | "out";
+  device_id: string;
+  at: string;
+  user_id: number;
+  name: string;
+  tid: string;
+}
+
+export type ConceryQuery =
+  | { kind: "users" }
+  | { kind: "user"; id: number }
+  | { kind: "cards"; status?: CardStatus }
+  | { kind: "checkins"; limit?: number };
+
+export type ConceryResult<T> = { data: T; error: null } | { data: null; error: string };
+
+/** Chế độ máy: in gửi action checkin, out gửi action checkout. */
+export type ConceryMode = "in" | "out";
+
+export type ScanResultCode =
+  | "checked_in"
+  | "checked_out"
+  | "duplicate"
+  | "already_checked_in"
+  | "not_checked_in"
+  | "revoked"
+  | "unclaimed"
+  | "not_issued"
+  | "epc_mismatch";
+
+export interface ScanUser {
+  id: number;
+  name: string;
+  phone: string;
+  email: string;
+  /** Mã vé, dạng CNC-0001. */
+  ticket_code?: string | null;
+  /** Khu ghế VIP, A, B, C; null nếu chưa chọn. */
+  seat_zone?: string | null;
+}
+
+/** Một lượt gửi POST /api/device/scan (giống ScanEntry trong src/electron/concery.ts). */
+export interface ScanEntry {
+  id: number;
+  tid: string;
+  epc: string;
+  deviceId: string;
+  mode: ConceryMode;
+  sentAt: number;
+  /**
+   * App tự đặt, không gửi: still_present (thẻ vẫn trong vùng quét hơn 10 giây sau lượt gửi),
+   * password_mismatch (bật đối chiếu mà Reserved không khớp mật khẩu).
+   */
+  result: ScanResultCode | "still_present" | "password_mismatch" | null;
+  user: ScanUser | null;
+  presentMs: number | null;
+  at: string | null;
+  /** Với already_checked_in: lúc đã check-in, ISO UTC. */
+  checkedInAt: string | null;
+  /** Đối chiếu mật khẩu Reserved: true khớp, false không khớp, null nếu không bật. */
+  passwordOk: boolean | null;
+  error: string | null;
+}
+
+/** Kết quả đọc/ghi Reserved từ máy quét (giống ReservedResultMessage trong contract). */
+export interface ReservedResult {
+  op: "read" | "write" | "lock" | "unlock" | "epc";
+  tid: string;
+  /** Với op "epc": EPC đọc lại sau khi ghi. */
+  epc?: string;
+  ok: boolean;
+  /** Vùng Reserved đang khoá đọc không, không có nếu không rõ. */
+  locked?: boolean;
+  error?: string;
+  /** Kill + access đọc lại (16 hex), rỗng nếu không đọc được. */
+  reserved: string;
+  err_code?: number;
+}
+
+export type ReservedRequest =
+  | { op: "read"; tid: string; password: string }
+  | { op: "write"; tid: string; password: string; kill: string; access: string }
+  | { op: "lock" | "unlock"; tid: string; password: string }
+  | { op: "epc"; tid: string; password: string; epc: string };
+
+/** Các hàm preload.cjs mở cho giao diện. */
+export interface UhfBridge {
+  /** locked: server và token gắn cứng lúc đóng gói, token không được gửi sang đây. */
+  getSettings(): Promise<{ settings: AppSettings; defaults: Record<Transport, string>; locked: boolean }>;
+  getStatus(): Promise<{ status: Status; logs: string[]; tags: TagRow[] }>;
+  start(settings: AppSettings): Promise<{ error: string | null }>;
+  stop(): Promise<void>;
+  openDashboard(): Promise<void>;
+  /** Đọc hoặc ghi mật khẩu Kill/Access của một thẻ theo TID. Máy quét phải đang không quét. */
+  reserved(request: ReservedRequest): Promise<{ error: string | null; result: ReservedResult | null }>;
+  /** Có concery.json đóng gói kèm app không. */
+  conceryAvailable(): Promise<boolean>;
+  /** Gọi API tra cứu Concery qua main process (token không sang giao diện). */
+  concery<T>(query: ConceryQuery): Promise<ConceryResult<T>>;
+  /** Bật/tắt gửi lượt quét lên Concery để check-in/checkout. */
+  /** password: access password cần khớp trong Reserved, rỗng là không đối chiếu. */
+  setConceryCheckin(options: { enabled: boolean; deviceId: string; mode: ConceryMode; password: string }): Promise<void>;
+  /** Các lượt đã gửi, mới nhất ở đầu. */
+  getConceryScans(): Promise<ScanEntry[]>;
+  onConceryScan(callback: (entry: ScanEntry) => void): void;
+  setMode(mode: CheckInMode): Promise<void>;
+  /** Hỏi app cài đặt đầu đọc, kết quả về trong status.settings. */
+  readSettings(): Promise<void>;
+  /** Gửi thẳng xuống app những mục cần đổi. */
+  applySettings(patch: SettingsPatch): Promise<{ error: string | null }>;
+  /**
+   * Bật (true) hoặc tắt quét lặp trên máy quét.
+   * @param password access password 8 hex để đọc kèm Kill/Access, rỗng thì không đọc.
+   * @param needTid bắt máy đọc TID, dùng cho check-in Concery.
+   */
+  scan(on: boolean, password?: string, needTid?: boolean): Promise<{ error: string | null }>;
+  /** Xoá log và danh sách thẻ trong app, tắt điểm danh, xoá thẻ và log của máy này trên server. */
+  clear(): Promise<void>;
+  /** Lưu danh sách thẻ ra file CSV (hộp thoại chọn nơi lưu). path null là đã huỷ. */
+  exportTags(): Promise<{ error: string | null; path: string | null }>;
+  /** Đọc file CSV (cột TID, EPC). Không truyền path thì mở hộp thoại chọn file; path null là đã huỷ. */
+  loadBatch(path?: string): Promise<{ error: string | null; path: string | null; rows: { tid: string; epc: string }[] }>;
+  onCleared(callback: () => void): void;
+  onStatus(callback: (status: Status) => void): void;
+  onLog(callback: (line: string) => void): void;
+  /** Cả danh sách thẻ, gửi lại mỗi khi có thay đổi. */
+  onTags(callback: (tags: TagRow[]) => void): void;
+}
+
+declare global {
+  interface Window {
+    uhf: UhfBridge;
+  }
+}

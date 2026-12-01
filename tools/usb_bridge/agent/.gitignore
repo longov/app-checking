@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+release/
+build-config.json
+concery.json

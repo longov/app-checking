@@ -1,0 +1,27 @@
+// File build cấp cao nhất, nơi có thể thêm các tùy chọn cấu hình chung cho mọi dự án con/module.
+
+buildscript {
+    repositories {
+        google()
+        jcenter()
+
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.11.2'
+        
+        // LƯU Ý: Không đặt các dependency của ứng dụng ở đây; chúng thuộc về
+        // các file build.gradle của từng module
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

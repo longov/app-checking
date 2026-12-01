@@ -1,0 +1,19 @@
+# SITE_ADDRESS mặc định là :80 (HTTP). Trên server có tên miền, đặt SITE_ADDRESS=ten-mien.vn
+# để Caddy tự lấy chứng chỉ HTTPS, rồi đặt COOKIE_SECURE=1.
+{$SITE_ADDRESS}
+
+# API, bỏ tiền tố /api trước khi chuyển tiếp. Không nén để luồng sự kiện SSE đi ngay.
+handle_path /api/* {
+	reverse_proxy api:4000 {
+		flush_interval -1
+	}
+}
+
+# WebSocket cho agent cạnh máy quét và app Wi-Fi.
+handle /devices {
+	reverse_proxy api:4000
+}
+
+handle {
+	reverse_proxy web:3000
+}

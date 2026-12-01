@@ -1,0 +1,10 @@
+<resources>
+
+    <!--
+         Ví dụ tùy chỉnh các kích thước vốn được định nghĩa trong res/values/dimens.xml
+         (như lề màn hình) cho màn hình có chiều rộng khả dụng trên 820dp. Điều này
+         bao gồm thiết bị 7" và 10" ở chiều ngang (lần lượt ~960dp và ~1280dp).
+    -->
+    <dimen name="activity_horizontal_margin">64dp</dimen>
+
+</resources>

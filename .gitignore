@@ -1,0 +1,28 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+
+# Build output & dependencies
+node_modules/
+dist/
+release/
+app/build/
+*.tsbuildinfo
+__pycache__/
+
+# Secrets
+.env
+build-config.prod.json
+ADMIN_API.md
+SCANNER_DEMO.md

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rfid_mgs_error_config">Lỗi cấu hình thiết bị</string>
+    <string name="rfid_mgs_error_init">Khởi tạo thất bại</string>
+    <string name="rfid_mgs_error_lessthan12">Khóa phải dài 12 ký tự</string>
+    <string name="rfid_mgs_error_nohex">Nội dung phải là số thập lục phân</string>
+    <string name="rfid_mgs_error_nopwd">Mật khẩu không được để trống</string>
+    <string name="rfid_mgs_error_nolockcode">Mã khóa không được để trống</string>
+    <string name="rfid_mgs_kill_fail">Hủy thẻ thất bại</string>
+    <string name="rfid_mgs_kill_succ">Hủy thẻ thành công</string>
+    <string name="rfid_mgs_lock_succ">Khóa thành công</string>
+    <string name="rfid_mgs_lock_fail">Khóa thất bại</string>
+    <string name="rfid_mgs_killpwdtip">Không thể hủy thẻ bằng mật khẩu mặc định</string>
+    <string name="rfid_mgs_lockpwdtip">Không thể khóa bằng mật khẩu mặc định</string>
+    <string name="rfid_mgs_locktip">Lưu ý: sau khi khóa vĩnh viễn thì không thể mở khóa; sau khi mở khóa vĩnh viễn thì không thể khóa</string>
+    <string name="rfid_mgs_error_veri_fail">Xác thực khóa thất bại</string>
+    <string name="rfid_mgs_error_not_found">Tìm thẻ thất bại</string>
+    <string name="rfid_msg_uid">\nUID：</string>
+    <string name="rfid_msg_type">\nLoại thẻ:</string>
+    <string name="rfid_msg_data">\nDữ liệu:</string>
+    <string name="rfid_msg_read_fail">\nĐọc thẻ thất bại</string>
+    <string name="rfid_msg_read_succ">\nĐọc thẻ thành công</string>
+    <string name="rfid_msg_write_fail">\nGhi thẻ thất bại</string>
+    <string name="rfid_msg_write_succ">\nGhi thẻ thành công</string>
+    <string name="rfid_mgs_error_0not_write">Không thể ghi vào khối dữ liệu 0 của sector 0</string>
+    <string name="rfid_mgs_error_not_write_null">Nội dung ghi không được để trống</string>
+    <string name="rfid_mgs_error_not_supper_write">Chương trình không hỗ trợ ghi khối này vì đây là khối điều khiển mật khẩu</string>
+    <string name="rfid_msg_1byte_fail">Dữ liệu phải là một byte</string>
+    <string name="rfid_msg_confirm_title">Bạn có chắc không?</string>
+    <string name="rfid_msg_confirm_true">Đồng ý</string>
+    <string name="rfid_msg_confirm_flase">Hủy</string>
+    <string name="rfid_msg_confirm_afi">Sau thao tác này, AFI của thẻ sẽ không thể sửa lại! Khóa AFI chứ?</string>
+    <string name="rfid_msg_confirm_dsfid">Sau thao tác này, DSFID của thẻ sẽ không thể sửa lại! Khóa AFI chứ?</string>
+    <string name="rfid_msg_lock_fail">\nKhóa thất bại</string>
+    <string name="rfid_msg_lock_succ">\nKhóa thành công</string>
+
+    <string name="uhf_msg_read_tag_fail">Đọc mã thẻ thất bại</string>
+    <string name="uhf_msg_addr_not_null">Địa chỉ không được để trống</string>
+    <string name="uhf_msg_filter_addr_not_null">Địa chỉ lọc không được để trống</string>
+    <string name="uhf_msg_addr_must_decimal">Địa chỉ phải là số thập phân</string>
+    <string name="uhf_msg_addr_must_len8">Mật khẩu truy cập phải dài 8 ký tự</string>
+    <string name="uhf_msg_write_must_not_null">Dữ liệu ghi không được để trống</string>
+    <string name="uhf_msg_write_must_len4">Chuỗi dữ liệu ghi phải dài 4 ký tự</string>
+    <string name="uhf_msg_tag_must_not_null">Mã thẻ không được để trống</string>
+    <string name="uhf_msg_write_succ">Ghi dữ liệu thành công</string>
+    <string name="uhf_msg_write_fail">Ghi dữ liệu thất bại</string>
+    <string name="uhf_msg_len_not_null">Độ dài không được để trống</string>
+    <string name="uhf_msg_filter_len_not_null">Độ dài lọc không được để trống</string>
+    <string name="uhf_msg_len_must_decimal">Độ dài phải là số thập phân</string>
+    <string name="uhf_msg_write_must_len4x">Độ dài chuỗi dữ liệu ghi phải là bội số của 4</string>
+    <string name="uhf_msg_read_data_fail">Đọc dữ liệu thất bại</string>
+    <string name="location_fail">Dữ liệu EPC không được để trống!</string>
+    <string name="uhf_msg_filter_data_not_null">Dữ liệu lọc không được để trống</string>
+    <string name="uhf_msg_filter_data_must_hex">Dữ liệu lọc phải là số thập lục phân</string>
+
+
+    <string name="uhf_msg_inventory_fail">Nhận dạng thất bại</string>
+    <string name="uhf_msg_inventory_stop_fail">Dừng nhận dạng thẻ thất bại</string>
+    <string name="uhf_msg_inventory_open_fail">Bắt đầu nhận dạng thẻ thất bại</string>
+    <string name="uhf_msg_set_frequency_fail">Thiết lập tần số thất bại</string>
+    <string name="uhf_msg_set_frequency_succ">Thiết lập tần số thành công</string>
+    <string name="uhf_msg_read_frequency_fail">Đọc tần số thất bại</string>
+    <string name="uhf_msg_read_frequency_succ">Đọc tần số thành công</string>
+
+    <string name="uhf_msg_scaning">Đang kiểm kê...</string>
+    <string name="uhf_msg_export_data_empty">Dữ liệu xuất trống...</string>
+</resources>

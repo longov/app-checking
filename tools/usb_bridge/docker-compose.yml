@@ -1,0 +1,68 @@
+# Chạy: cp .env.example .env, sửa các giá trị, rồi docker compose up -d --build
+# Agent cạnh máy quét và app Wi-Fi kết nối tới ws(s)://<máy chủ>/devices, kèm DEVICE_TOKEN nếu có đặt.
+name: uhf
+
+services:
+  db:
+    image: postgres:17.2-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: uhf
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Đặt POSTGRES_PASSWORD trong .env}
+      POSTGRES_DB: uhf
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # Chỉ mở cho máy chủ này, để dùng công cụ quản trị DB khi cần.
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uhf -d uhf"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://uhf:${POSTGRES_PASSWORD}@db:5432/uhf
+      AUTH_ENABLED: ${AUTH_ENABLED:-1}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SESSION_SECRET: ${SESSION_SECRET:-}
+      DEVICE_TOKEN: ${DEVICE_TOKEN:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+    depends_on:
+      db:
+        condition: service_healthy
+    # Mở cho máy chủ này để chạy web ở chế độ dev bên ngoài Docker.
+    ports:
+      - "127.0.0.1:${API_PORT:-4000}:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  proxy:
+    image: caddy:2.9.1-alpine
+    restart: unless-stopped
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-8080}:80"
+      - "${HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - web
+      - api
+
+volumes:
+  db-data:
+  caddy-data:

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Lock thẻ chuẩn GB -->
+    <string-array name="storageArea">
+        <item>Vùng thông tin thẻ</item>
+        <item>Vùng mã hóa</item>
+        <item>Vùng bảo mật</item>
+        <item>Vùng người dùng</item>
+    </string-array>
+
+    <string-array name="userAreaNumbers">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+    </string-array>
+
+    <string-array name="config">
+        <item>Thuộc tính vùng nhớ</item>
+        <item>Chế độ bảo mật</item>
+    </string-array>
+
+    <string-array name="action1">
+        <item>Đọc được, ghi được</item>
+        <item>Đọc được, không ghi được</item>
+        <item>Không đọc được, ghi được</item>
+        <item>Không đọc được, không ghi được</item>
+    </string-array>
+
+    <string-array name="action2">
+        <item>Dự trữ</item>
+        <item>Không cần xác thực</item>
+        <item>Cần xác thực, không cần giao tiếp an toàn</item>
+        <item>Cần xác thực, cần giao tiếp an toàn</item>
+    </string-array>
+
+</resources>

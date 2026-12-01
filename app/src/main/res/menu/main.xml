@@ -1,0 +1,19 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/uhf_msg_tab_set"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/UHF_ver"
+        app:showAsAction="never"
+        android:title="@string/action_about"/>
+    <item
+        android:id="@+id/export"
+        app:showAsAction="never"
+        android:title="@string/export"/>
+
+</menu>

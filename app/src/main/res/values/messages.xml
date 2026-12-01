@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="network_not_connected">Network connection failed, please check the network Settings</string>
+    <string name="xml_parser_failed">Abnormal data parsing</string>
+    <string name="io_exception_error">Document flow anomalies</string>
+    <string name="http_status_code_error">Network anomalies, error code：%d</string>
+    <string name="http_exception_error">Network anomalies, request timeout</string>
+    <string name="socket_exception_error">Network anomalies, read data timeout</string>
+    <string name="app_run_code_error">Application runtime exception</string>
+
+    <string name="app_menu_surelogout">Determine the exit?</string>
+    <string name="sure">OK</string>
+    <string name="cancle">Cancel</string>
+
+    <string name="app_error">App Error</string>
+    <string name="app_error_message">I am very sorry, application error, the exit \n Please submit a bug report, we will fix the problem as soon as possible</string>
+    <string name="submit_report">Gửi báo cáo</string>
+
+    <string name="load_more">Thêm</string>
+    <string name="load_ing">Đang tải···</string>
+    <string name="load_full">Đã tải tất cả</string>
+    <string name="load_empty">Chưa có dữ liệu</string>
+    <string name="load_error">Lỗi khi tải dữ liệu</string>
+
+    <string name="new_data_toast_message">Có %d cập nhật</string>
+    <string name="new_data_toast_none">Không có cập nhật mới</string>
+
+    <string name="select">Chọn</string>
+    <string name="share">Chia sẻ</string>
+    <string name="sharing">Đang chia sẻ...</string>
+    <string name="publishing">Đang đăng...</string>
+    <string name="choose_image">Vui lòng chọn file ảnh!</string>
+    <string name="delete_image">Bạn có chắc muốn xóa ảnh này?</string>
+    <string name="delete_tweet">Bạn có chắc muốn xóa bài đăng này?</string>
+    <string name="delete_blog">Bạn có chắc muốn xóa blog này?</string>
+    <string name="republish_tweet">Mạng quá thời gian, đăng lại bài không?</string>
+    <string name="clearwords">Xóa văn bản?</string>
+
+    <string name="msg_load_is_null">Đọc thất bại, có thể đã bị xóa</string>
+    <string name="msg_login_email_error">Địa chỉ email không hợp lệ</string>
+    <string name="msg_login_username_null">Vui lòng nhập tên người dùng</string>
+    <string name="msg_login_pwd_null">Vui lòng nhập mật khẩu</string>
+    <string name="msg_login_success">Đăng nhập thành công</string>
+    <string name="msg_login_fail">Đăng nhập thất bại</string>
+    <string name="msg_login_logout">Đăng xuất thành công</string>
+    <string name="msg_login_error">Chưa đăng nhập hoặc sai mật khẩu</string>
+    <string name="msg_load_userface_fail">Tải ảnh đại diện thất bại</string>
+    <string name="msg_load_image_fail">Tải ảnh thất bại</string>
+    <string name="msg_read_detail_fail">Không lấy được thông tin bài viết</string>
+    <string name="msg_noaccess_delete">Bạn không có quyền xóa</string>
+
+    <!-- LoginSina -->
+    <string name="sinalogin_check_account">Tài khoản không được để trống</string>
+    <string name="sinalogin_check_pass">Mật khẩu không được để trống</string>
+    <string name="sinalogin_check_server">Máy chủ đang xác thực...</string>
+
+    <!-- Thông báo chia sẻ Sina -->
+    <string name="OAUTH_ERROR">Máy chủ xác thực thất bại</string>
+    <string name="OAUTH_RequestToken_ACCESS">Xác thực ứng dụng bên thứ ba thành công</string>
+    <string name="OAUTH_RequestToken_ERROR">Xác thực ứng dụng bên thứ ba thất bại</string>
+    <string name="OAUTH_AccessToken_ACCESS">Đăng nhập ủy quyền thành công</string>
+    <string name="OAUTH_AccessToken_ERROR">Đăng nhập ủy quyền thất bại</string>
+    <string name="OAUTH_AccessToken_SXPIRED">Ủy quyền đã hết hạn, vui lòng đăng nhập lại</string>
+    <string name="Weibo_Message_NULL">Dữ liệu chia sẻ không được để trống</string>
+    <string name="Weibo_Message_LONG">Đã vượt quá 140 ký tự</string>
+    <string name="Weibo_Share_Success">Chia sẻ Weibo thành công</string>
+    <string name="Weibo_Share_Error">Chia sẻ Weibo thất bại</string>
+    <string name="Weibo_Share_Repeat">Đã chia sẻ rồi</string>
+
+    <string name="font_size">Font chữ nội dung</string>
+</resources>

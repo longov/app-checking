@@ -1,0 +1,1311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">UHF</string>
+    <string name="action_settings">Thiết lập</string>
+    <string name="action_about">Giới thiệu</string>
+    <string name="action_display">Cài đặt hiển thị</string>
+    <string name="title_ip_or_domain">Nhập tên miền/IP</string>
+    <string name="title_ping_count">Số lần PING</string>
+    <string name="title_ping_succ">PING thành công</string>
+    <string name="title_ping_fail">PING thất bại</string>
+    <string name="title_ping_seconds"> giây</string>
+    <string name="title_ping_background">Chạy nền</string>
+    <string name="title_ping_wait">Thời gian chờ (giây)</string>
+    <string name="title_start">Bắt đầu</string>
+    <string name="title_ping_restart">Bắt đầu lại</string>
+    <string name="title_ping_pingresult">Kết quả Ping</string>
+    <string name="title_ping_uploadresult">Kết quả tải lên</string>
+    <string name="title_ping_downloadresult">Kết quả tải xuống</string>
+    <string name="title_stop">Dừng</string>
+    <string name="title_activity_settings">Thiết lập</string>
+    <string name="action_set">Thiết lập</string>
+    <string name="msg_network_none">Không có mạng, vui lòng bật mạng trước</string>
+    <string name="msg_network_ok">Đã kết nối mạng</string>
+    <string name="msg_network_unavailable">Không có mạng</string>
+    <string name="msg_domain_ip_bad">Định dạng tên miền/IP không đúng</string>
+    <string name="msg_loding">Đang tải...</string>
+    <string name="msg_no_data">Không có dữ liệu</string>
+    <string name="msg_mac_error">Lỗi</string>
+    <string name="msg_mac_change">Thay đổi</string>
+    <string name="msg_mac_unmatched">Không khớp</string>
+    <string name="app_title">AppCenter</string>
+    <string name="app_msg_exit_confirm">Nhấn lần nữa để thoát</string>
+    <string name="upload_title">Đo tốc độ tải lên %s</string>
+    <string name="download_title">Đo tốc độ tải xuống %s</string>
+    <string name="action_back">Quay lại</string>
+    <string name="ok">Đồng ý</string>
+    <string name="exit">Thoát</string>
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="clear">Xóa</string>
+    <string name="close">Đóng</string>
+    <string name="up_one_level">..(Quay lại thư mục cấp trên)</string>
+    <string name="current_dir">.(Làm mới)</string>
+    <string name="strFilePath">Đường dẫn file</string>
+    <string name="strBrowser">Duyệt...</string>
+    <string name="strPermissionDeny">Không có quyền truy cập thư mục này</string>
+    <string name="title_activity_download">Đo tốc độ tải xuống</string>
+    <string name="title_activity_upload">Đo tốc độ tải lên</string>
+    <string name="title_Ping">Kiểm tra Ping</string>
+    <string name="title_Download">Đo tốc độ tải xuống</string>
+    <string name="title_Upload">Đo tốc độ tải lên</string>
+    <string name="strUpload">Tải lên</string>
+    <string name="strUpgrade">Nâng cấp</string>
+    <string name="title_activity_ping">PingActivity</string>
+    <string name="hello_world">Hello world!</string>
+    <string name="title_ping_packet_size">Kích thước gói dữ liệu</string>
+    <string name="ping_title">Kiểm tra Ping %s</string>
+    <string name="yid_title">Kiểm tra mã vạch 1D</string>
+    <string name="erd_title">Kiểm tra mã vạch 2D</string>
+    <string name="title_activity_yi_d">Mã vạch 1D</string>
+    <string name="title_activity_er_d">Mã vạch 2D</string>
+    <string name="title_scan">Quét</string>
+    <string name="title_clear">Xóa</string>
+    <string name="title_init_barcode">Mã vạch ban đầu</string>
+    <string name="title_scan_between">Khoảng cách thực hiện</string>
+    <string name="title_work_time">Làm việc</string>
+    <string name="title_wait_time">Chờ</string>
+    <string name="yid_title_scan_compare">So sánh</string>
+    <string name="yid_title_scan_continuous">Liên tục, khoảng cách</string>
+    <string name="yid_msg_scan_fail">Đọc thất bại</string>
+
+
+    <string name="yid_msg_scan_cancel">Đã hủy quét</string>
+    <string name="yid_msg_scan_timeout">Quét quá thời gian</string>
+
+
+    <string name="yid_msg_scan_error">Mã vạch không đúng</string>
+    <string name="title_scan_count">Số lần quét</string>
+    <string name="title_succ_count">Số lần thành công</string>
+    <string name="title_fail_count">Số lần thất bại</string>
+    <string name="title_error_count">Số lần lỗi</string>
+    <string name="title_error_rate">Tỉ lệ lỗi</string>
+    <string name="title_succ_rate">Tỉ lệ thành công</string>
+    <string name="title_fail_rate">Tỉ lệ thất bại</string>
+    <string name="title_activity_bluetooth_print">In Bluetooth</string>
+
+    <string name="title_decode_time">Thời gian giải mã</string>
+
+
+    <!-- BTPrinterDemo -->
+    <string name="send">Gửi</string>
+    <string name="Print">In</string>
+    <string name="Clear">Xóa sạch</string>
+    <string name="not_connected">Vui lòng kết nối máy in Bluetooth trước</string>
+    <string name="bt_not_enabled_leaving">Bluetooth chưa bật, không thể in phiếu</string>
+    <string name="title_connecting">Đang kết nối...</string>
+    <string name="title_connected_to">Đã kết nối: </string>
+    <string name="title_not_connected">Chưa kết nối</string>
+    <string name="default_font_gray_scale">4</string>
+    <string name="fontGrayscaleName">Độ đậm khi in</string>
+    <string name="fontGrayScaleRange">(1~8)</string>
+    <string name="PrintContent"> HELLO WORLD! \n
+</string>
+
+    <!-- DeviceListActivity -->
+    <string name="scanning">Quét thiết bị...</string>
+    <string name="select_device">Chọn thiết bị kết nối</string>
+    <string name="none_paired">Không có thiết bị đã ghép đôi</string>
+    <string name="none_found">Không tìm thấy thiết bị</string>
+    <string name="title_paired_devices">Thiết bị đã ghép đôi</string>
+    <string name="title_other_devices">Thiết bị khả dụng khác</string>
+    <string name="button_scan">Quét thiết bị</string>
+    <string name="title_activity_uhfmain">UHF</string>
+
+    <!-- inventorytag -->
+    <string name="tvInventoryName">Nhận dạng thẻ</string>
+    <string name="tvCountOfTags">Số thẻ&#160;&#160;</string>
+    <string name="rbInventorySingle">Một lần</string>
+    <string name="rbInventoryLoop">Lặp</string>
+    <string name="rbInventoryAnti">Chống va chạm</string>
+    <string name="tvQ">Giá trị Q:</string>
+    <string name="btInventory">Bắt đầu nhận dạng</string>
+    <string name="title_stop_Inventory">Dừng nhận dạng</string>
+    <string name="tvTagUii">Thẻ</string>
+    <string name="tvTagLen">Độ dài</string>
+    <string name="tvTagCount">Số lượng</string>
+    <string name="btClear">Xóa dữ liệu</string>
+    <string name="tvTag">Thẻ</string>
+    <string-array name="arrayAntiQ">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+    </string-array>
+    <string-array name="arrayLF">
+        <item>Thẻ ID</item>
+        <item>Thẻ động vật</item>
+        <item>HiTag</item>
+        <item>Thẻ HDX</item>
+        <item>EM4450</item>
+        <item>HID PROXIMITY</item>
+    </string-array>
+    <!-- read -->
+    <string name="btUii">Đọc mã thẻ</string>
+    <string name="ckWithUii">Chỉ định thẻ</string>
+    <string name="tvTagUii_Read">Mã&#160;&#160;thẻ:</string>
+    <string name="tvBank">Vùng&#160;&#160;nhớ:</string>
+    <string name="tvPtr">Địa&#160;&#160;chỉ:</string>
+    <string name="tvLen">Độ dài:</string>
+    <string name="tvAccessPwd">Mật khẩu truy cập:</string>
+    <string name="tvLockCode">Mã khóa:</string>
+    <string name="tvOption_Read">Chế độ đọc:</string>
+    <string name="ckLoop_Read">Lặp</string>
+    <string name="ckAnti_Read">Chống va chạm</string>
+    <string name="ckSecond">Thiết lập tham số cấp 2</string>
+    <string name="tvBank2_Read">Vùng&#160;&#160;nhớ:</string>
+    <string name="tvPtr2_Read">Địa&#160;&#160;chỉ:</string>
+    <string name="tvLen2_Read">Độ&#160;&#160;dài:</string>
+    <string name="tvData_Read">Nội dung dữ liệu:</string>
+    <string name="btRead">Đọc dữ liệu</string>
+
+    <string-array name="arrayBank">
+        <item>RESERVED</item>
+        <item>EPC</item>
+        <item>TID</item>
+        <item>USER</item>
+    </string-array>
+    <string-array name="arrayReadLock">
+        <item>Read</item>
+        <item>Permalock</item>
+    </string-array>
+    <string-array name="arrayBank2">
+        <item>EPC</item>
+        <item>TID</item>
+        <item>USER</item>
+    </string-array>
+    <string-array name="arrayOption_Read">
+        <item>Đọc một lần</item>
+        <item>Đọc lặp</item>
+        <item>Đọc chống va chạm (cấp 1)</item>
+        <item>Đọc chống va chạm (cấp 2)</item>
+    </string-array>
+
+    <!-- power -->
+    <string name="uhf_title_power">Công suất đầu ra:</string>
+    <string name="uhf_btn_setpower">Thiết lập công suất</string>
+    <string name="uhf_btn_workwait">Thiết lập tỉ lệ chu kỳ làm việc</string>
+    <string name="uhf_btn_get_workwait">Lấy tỉ lệ chu kỳ làm việc</string>
+    <string name="uhf_btn_getpower">Đọc công suất</string>
+    <string name="uhf_title_dbm">dBm</string>
+
+
+    <string name="uhf_title_link">Tham số liên kết:</string>
+    <string name="uhf_btn_set_link">Thiết lập liên kết</string>
+    <string name="uhf_btn_get_link">Đọc liên kết</string>
+
+
+    <string name="uhf_title_read">Đọc</string>
+    <string name="uhf_title_write">Ghi</string>
+
+    <string name="uhf_title_filter">Lọc</string>
+
+    <string name="uhf_title_temp">Mặt nạ tạm thời</string>
+    <string name="uhf_title_perm">Mặt nạ vĩnh viễn</string>
+    <string name="uhf_title_open">Mở</string>
+    <string name="uhf_title_lock">Khóa</string>
+
+
+    <!-- chooseuii -->
+    <string name="tvChooseInfo">Vui lòng chọn đích đến của UII</string>
+    <string name="rbRead">Đọc dữ liệu</string>
+    <string name="rbWrite">Ghi dữ liệu</string>
+    <string name="rbErase">Xóa dữ liệu thẻ</string>
+    <string name="rbLock">Khóa dữ liệu</string>
+    <string name="btEnter">Đồng ý</string>
+    <string name="btCancel">Hủy</string>
+
+    <!-- getuiiforoperation -->
+    <string name="tvGetUiiForOperation">Danh sách thẻ</string>
+    <string name="btReadUii">Đọc UII</string>
+
+    <!-- datalist -->
+    <string name="btStop">Dừng</string>
+    <string name="btBack1">Quay lại</string>
+
+    <!-- datalist_items -->
+    <string name="tvTagUii_Data">Mã thẻ:</string>
+    <string name="tvBank_Data">Vùng nhớ:</string>
+    <string name="tvPtr_Data">Địa chỉ:</string>
+    <string name="tvLen_Data">Độ dài:</string>
+    <string name="tvCount_Data">Số lần:</string>
+    <string name="tvData_Data">Dữ liệu:</string>
+    <string name="tvStatus_Data">Trạng thái:</string>
+
+    <!-- write -->
+    <string name="tvTagUii_Write">Mã&#160;&#160;thẻ:</string>
+    <string name="tvOption_Write">Chế độ ghi:</string>
+    <string name="tvData_Write">Dữ liệu ghi:</string>
+    <string name="btWrite">Ghi dữ liệu</string>
+
+    <string-array name="arrayOption_Write">
+        <item>Một word một lần</item>
+        <item>Nhiều word một lần</item>
+    </string-array>
+
+    <!-- lock -->
+    <string name="tvTagUii_Lock">Mã&#160;&#160;thẻ:</string>
+    <string name="tvKill_Lock">KillPwd：</string>
+    <string name="tvAccess_Lock">AccessPwd：</string>
+    <string name="tvUII_Lock">UII：</string>
+    <string name="tvTID_Lock">TID：</string>
+    <string name="tvUSER_Lock">USER：</string>
+    <string name="tvLockCode_Lock">Mã&#160;&#160;khóa:</string>
+    <string name="btCreateCode">Tạo</string>
+    <string name="btLock">Khóa thẻ</string>
+
+    <string-array name="arrayLock">
+        <item>Giữ trạng thái</item>
+        <item>Khóa thẻ</item>
+        <item>Mở khóa</item>
+        <item>Khóa vĩnh viễn</item>
+        <item>Mở khóa vĩnh viễn</item>
+    </string-array>
+
+    <!-- killtag -->
+    <string name="tvTagUii_Kill">Mã&#160;&#160;thẻ:</string>
+    <string name="tvKillPwd">Mật khẩu hủy thẻ:</string>
+    <string name="btKill">Hủy thẻ</string>
+
+    <!-- select -->
+    <string name="tvBank_Select">Vùng nhớ:</string>
+    <string name="tvPtr_Select">Địa&#160;&#160;chỉ:</string>
+    <string name="tvMask">Mặt&#160;&#160;nạ:</string>
+    <string name="tvOrder">Số&#160;&#160;thứ&#160;&#160;tự:</string>
+    <string name="num">Số lượng:</string>
+    <string name="btAdd_Select">Thêm mới</string>
+    <string name="btDel_Select">Xóa bỏ</string>
+    <string name="btChoose_Select">Chọn</string>
+    <string name="btRead_Select">Đọc ra</string>
+
+    <string-array name="arrayNum">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+    </string-array>
+
+    <!-- frequency -->
+
+    <string name="tv_r2000_fun">Chức năng R2000</string>
+
+
+    <string name="tvProtocol">Giao thức:</string>
+    <string name="tvQTPublic">Bật tìm vùng ẩn (thẻ QT):</string>
+
+    <string name="tvTAndE">Bật tìm TID và EPC:</string>
+    <string name="tvFastID">Bật FastID:</string>
+    <string name="tvTagFocus">Bật TagFocus:</string>
+
+
+    <string name="tvMode">Chế độ làm việc:</string>
+    <string name="btSetFre">Thiết lập tần số</string>
+    <string name="btSetProtocol">Thiết lập giao thức</string>
+    <string name="btSetFreHop">Thiết lập điểm tần số</string>
+
+    <string name="title_QTTag">Thẻ QT</string>
+    <string name="btSetPrar">Thiết lập tham số QT</string>
+    <string name="btGetPrar">Lấy tham số QT</string>
+
+
+    <string name="tvFreHop">Điểm tần số:</string>
+    <string name="tvFreRange">Dải tần số:</string>
+    <string name="btGetFre">Đọc tần số</string>
+    <string name="tvStartFreI">Phần nguyên tần số bắt đầu:</string>
+    <string name="tvFreI">840</string>
+    <string name="btAddI">+</string>
+    <string name="btReduceI">-</string>
+    <string name="tvStartFreD">Phần thập phân tần số bắt đầu:</string>
+    <string name="tvFreD">50</string>
+    <string name="btAddD">+</string>
+    <string name="btReduceD">-</string>
+    <string name="tvBase">Cơ số tần số:</string>
+    <string name="tvChannelCount">Số kênh:</string>
+    <string name="HintChannelCount">Số kênh không được nhỏ hơn 1</string>
+    <string name="tvChinnelSpace">Độ rộng kênh:</string>
+    <string name="tvHop">Kiểu nhảy tần:</string>
+    <string name="btCalRange">Tính toán</string>
+    <string name="tvMHz">MHz</string>
+    <string name="tvKHz">KHz</string>
+
+
+    <string name="ETSI_Standard">Chuẩn ETSI (865~868MHz)</string>
+    <string name="United_States_Standard">Chuẩn Mỹ (902~928MHz)</string>
+    <string name="Fixed_Frequency_915MHz">Chế độ tần số cố định (915MHz)</string>
+    <string name="Korea">Chuẩn Hàn Quốc</string>
+    <string name="Japan">Chuẩn Nhật Bản</string>
+    <string name="Morocco">Chuẩn Maroc</string>
+    <string name="China_Standard_840_845MHz">Chuẩn Trung Quốc (840~845MHz)</string>
+    <string name="China_Standard_920_925MHz">Chuẩn Trung Quốc (920~925MHz)</string>
+    <string name="South_Africa_915_919MHz">Nam Phi (915~919MHz)</string>
+    <string name="New_Zealand">New Zealand</string>
+    <string-array name="arrayMode">
+        <item>@string/ETSI_Standard</item>
+        <item>@string/United_States_Standard</item>
+        <item>@string/China_Standard_840_845MHz</item>
+        <item>@string/China_Standard_920_925MHz</item>
+        <item>@string/South_Africa_915_919MHz</item>
+        <item>@string/Korea</item>
+        <item>@string/Japan</item>
+        <item>@string/Morocco</item>
+        <item>@string/New_Zealand</item>
+    </string-array>
+
+    <string-array name="arrayBase">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+
+    <string-array name="arrayChannelSpc0">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+        <item>9</item>
+        <item>10</item>
+        <item>11</item>
+        <item>12</item>
+        <item>13</item>
+        <item>14</item>
+        <item>15</item>
+        <item>16</item>
+        <item>17</item>
+        <item>18</item>
+        <item>19</item>
+        <item>20</item>
+    </string-array>
+    <string-array name="arrayChannelSpc1">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+        <item>6</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+    <string-array name="arrayHop">
+        <item>Nhảy tần ngẫu nhiên</item>
+        <item>Nhảy tần tuần tự từ cao xuống thấp</item>
+        <item>Nhảy tần tuần tự từ thấp lên cao</item>
+    </string-array>
+    <string-array name="arrayVoltage">
+        <item>5V</item>
+        <item>3V</item>
+        <item>1.8V</item>
+        <item>iso</item>
+    </string-array>
+    <string-array name="arrayBaud">
+        <item>9600</item>
+        <item>19200</item>
+        <item>38400</item>
+        <item>43000</item>
+        <item>56000</item>
+        <item>57600</item>
+        <item>115200</item>
+    </string-array>
+
+    <string name="title_activity_uhfset">Thiết lập</string>
+    <string name="title_activity_network_status">Tín hiệu mạng</string>
+    <string name="ap_list_header_channel">Kênh</string>
+    <string name="ap_list_header_level">Mức</string>
+    <string name="ap_list_header_ssid">Mặt nạ mạng con</string>
+    <string name="ap_list_header_state">Tình trạng</string>
+    <string name="title_activity_test">TestActivity</string>
+    <string name="ap_title_ssid">Đã kết nối:</string>
+    <string name="ap_title_pause">Tạm dừng</string>
+    <string name="ap_title_goon">Tiếp tục</string>
+    <string name="ap_title_wifi_size">Số WiFi:</string>
+    <string name="ap_dialog_title">Kết nối đến</string>
+    <string name="ap_title_bssid">BSSID：</string>
+    <string name="ap_title_security">Bảo mật:</string>
+    <string name="ap_title_pwd">Mật khẩu:</string>
+    <string name="ap_title_ip">Địa chỉ IP:</string>
+    <string name="tel_title_OperatorName">Nhà mạng:</string>
+    <string name="tel_title_Status">Trạng thái:</string>
+    <string name="tel_title_NetworkType">Loại mạng:</string>
+    <string name="tel_title_Signal">Cường độ tín hiệu:</string>
+    <string name="title_activity_gps">GPS</string>
+    <string name="gps_title_Longitude">Kinh độ:</string>
+    <string name="gps_title_Latitude">Vĩ độ:</string>
+    <string name="gps_title_SatelliteCount">Số vệ tinh kết nối:</string>
+    <string name="gps_title_Altitude">Độ cao:</string>
+    <string name="gps_title_GpsStatus">Trạng thái GPS:</string>
+    <string name="gps_title_Time">Thời gian định vị:</string>
+    <string name="title_activity_app_set">Cài đặt chung</string>
+    <string name="title_activity_a1443">14443A</string>
+    <string name="title_activity_iso15693">15693</string>
+    <string name="m1_title_tag_type">Loại thẻ:</string>
+
+    <string name="m1_title_single">Thông thường</string>
+    <string name="m1_title_multiple">Tự động</string>
+
+    <string name="m1_title_key_type">Loại khóa:</string>
+    <string name="m1_title_key_value">Khóa:</string>
+    <string name="m1_title_sector">Sector:</string>
+    <string name="m1_title_block">Khối:</string>
+    <string name="m1_title_read">Đọc ra</string>
+    <string name="m1_title_write">Ghi vào</string>
+    <string name="ul_title_uid">UID：</string>
+    <string name="ul_title_scan">Quét thẻ</string>
+    <string name="ul_title_AFI">AFI(1 Byte)</string>
+    <string name="ul_title_DSFID">DSFID(1 Byte)</string>
+    <string name="ml_title_read_id">Đọc ID</string>
+    <string name="ul_title_write_AFI">Ghi vào</string>
+    <string name="ul_title_lock_AFI">Khóa thẻ</string>
+    <string name="ul_title_write_DSFID">Ghi vào</string>
+    <string name="ul_title_lock_DSFID">Khóa thẻ</string>
+    <string name="rfid_title_continuous">Đọc ghi liên tục</string>
+    <string name="rfid_title_continuous_read">Đọc liên tục</string>
+    <string name="rfid_title_continuous_write">Ghi liên tục</string>
+    <string name="rfid_title_continuous_read_write">Đọc ghi liên tục</string>
+    <string name="rfid_title_continuous_count">Tổng số lần:</string>
+    <string name="rfid_title_continuous_read_succ_count">Số lần đọc thẻ thành công:</string>
+    <string name="rfid_title_continuous_read_fail_count">Số lần đọc thẻ thất bại:</string>
+    <string name="rfid_title_continuous_write_succ_count">Số lần ghi thẻ thành công:</string>
+    <string name="rfid_title_continuous_write_fail_count">Số lần ghi thẻ thất bại:</string>
+    <string name="action_rfid_ver">Phiên bản RFID</string>
+
+    <string name="action_psam_ver">Phiên bản PSAM</string>
+
+
+
+    <string name="action_psam_upgrader">Nâng cấp firmware</string>
+
+
+    <string name="action_uhf_ver">Phiên bản UHF</string>
+    <string name="action_fingerprint_ver">Phiên bản module vân tay</string>
+    <string name="title_about_ram">Bộ nhớ RAM:</string>
+    <string name="title_about_storage">Bộ nhớ lưu trữ:</string>
+    <string name="title_about_display">Độ phân giải:</string>
+    <string name="title_about_model">Model thiết bị:</string>
+    <string name="title_about_android_release">Phiên bản Android:</string>
+    <string name="title_about_device_release">Phiên bản hệ thống:</string>
+    <string name="title_about_device_kernel_version">Phiên bản kernel:</string>
+    <string name="title_about_jar_release">Phiên bản jar:</string>
+    <string name="title_about_mac">MAC:</string>
+    <string name="title_about_sn">Số serial:</string>
+    <string name="title_about_imei">IMEI:</string>
+    <string name="title_activity_global_set">Vui lòng chọn module chức năng...</string>
+    <string name="title_activity_key_test">Kiểm tra phím</string>
+    <string name="title_activity_key_power">Phím\nnguồn</string>
+    <string name="title_activity_key_home">Phím HOME</string>
+    <string name="title_activity_key_back">Phím quay lại</string>
+    <string name="ping_msg_pinging">Đang Ping </string>
+    <string name="ping_msg_fail">Ping đã dừng, tên miền/IP sai</string>
+    <string name="up_msg_net_not_conn">Chưa kết nối mạng</string>
+    <string name="up_msg_sel_file">Vui lòng chọn file trước</string>
+    <string name="up_msg_file_not_exist">File không tồn tại</string>
+    <string name="up_msg_file_size">Kích thước file:</string>
+    <string name="up_msg_start_time">Thời gian bắt đầu:</string>
+    <string name="up_msg_stop_time">Thời gian kết thúc:</string>
+    <string name="up_msg_total_time">Thời gian tải lên:</string>
+    <string name="up_msg_avg_speed">Tốc độ trung bình:</string>
+    <string name="download_msg_down_file">Tải file xuống</string>
+    <string name="download_msg_down_confirm">Xác nhận tải file này?</string>
+    <string name="download_msg_confirm">Đồng ý</string>
+    <string name="download_msg_cancel">Hủy</string>
+    <string name="download_msg_close">Đóng</string>
+    <string name="download_msg_file_path_not_exist">Đường dẫn file không tồn tại</string>
+    <string name="download_msg_down_succ">Tải xuống thành công</string>
+    <string name="download_msg_down_fail">Tải xuống thất bại</string>
+    <string name="download_msg_up_succ">Tải lên thành công</string>
+    <string name="download_msg_up_fail">Tải lên thất bại</string>
+    <string name="download_msg_down_report">Kết quả kiểm tra</string>
+    <string name="download_msg_down_file_size">Kích thước tải xuống:</string>
+    <string name="download_msg_total_time">Thời gian tải xuống:</string>
+    <string name="download_msg_sdcard_not_exist">Không có thẻ SD</string>
+    <string name="download_msg_downing">Đang tải xuống ...</string>
+    <string name="download_msg_uploading">Đang tải lên ...</string>
+    <string name="download_msg_cancel_upload">Đã hủy tải lên</string>
+    <string name="download_msg_cancel_down">Đã hủy tải xuống</string>
+    <string name="bluetooth_msg_not_supp">Thiết bị không hỗ trợ Bluetooth</string>
+    <string name="network_msg_title_mobile">Dữ liệu di động</string>
+    <string name="network_msg_sim_not_exist">Không có thông tin SIM</string>
+    <string name="network_msg_emergency_only">Chỉ cuộc gọi khẩn cấp</string>
+    <string name="network_msg_in_service">Tín hiệu bình thường</string>
+    <string name="network_msg_out_of_service">Ngoài vùng phục vụ</string>
+    <string name="network_msg_power_off">Mất nguồn</string>
+    <string name="network_msg_wifi_conn_fail">Kết nối WiFi thất bại</string>
+    <string name="network_msg_wifi_conning">Đang kết nối WiFi...</string>
+    <string name="network_msg_wifi_not_enable">WiFi không khả dụng</string>
+    <string name="network_msg_wifi_conn">Kết nối</string>
+    <string name="network_msg_wifi_speed">Tốc độ:</string>
+    <string name="network_msg_wifi_level">Mức:</string>
+    <string name="gps_msg_open_gps">Vui lòng bật định vị GPS...</string>
+    <string name="gps_msg_Locate_succ">Định vị thành công</string>
+    <string name="gps_msg_Locateing">Đang định vị...</string>
+    <string name="gps_msg_Locate_stop">Kết thúc định vị</string>
+    <string name="gps_msg_title_satellite_signal">Tín hiệu vệ tinh</string>
+    <string name="uhf_msg_tab_scan">Quét</string>
+    <string name="uhf_msg_tab_read">Đọc dữ liệu thẻ</string>
+    <string name="uhf_msg_tab_write">Ghi dữ liệu thẻ</string>
+    <string name="uhf_msg_tab_light">Bật sáng thẻ</string>
+    <string name="uhf_msg_tab_set">Thiết lập</string>
+    <string name="uhf_msg_tab_kill">Hủy thẻ</string>
+    <string name="uhf_msg_tab_lock">Khóa thẻ</string>
+    <string name="rfid_msg_scan_fail">Quét thất bại</string>
+    <string name="rfid_msg_scan_continuous">Quét liên tục</string>
+    <string name="ping_msg_background_ping">Ping</string>
+    <string name="ping_msg_runing">Đang ping, xong thì bấm để xem kết quả</string>
+    <string name="ping_msg_finish">Hoàn tất</string>
+    <string name="bluetooth_title_file">File</string>
+    <string name="title_activity_battery_monitor">Theo dõi pin</string>
+
+
+    <string name="title_activity_reboot">Kiểm tra khởi động lại</string>
+
+
+    <string name="battery_title_tips">Lưu ý: kết quả được lưu trong thư mục handset/BatteryMonitor trên thẻ SD</string>
+    <string name="battery_msg_background_monitoring">Theo dõi pin</string>
+
+    <string name="battery_title_rb_def">Mặc định hệ thống</string>
+    <string name="battery_title_rb_cust">Tùy chỉnh</string>
+
+
+    <string name="battery_msg_runing">Đang theo dõi pin...</string>
+    <string name="battery_tips_STATUS_NOT_CHARGING">Không đang sạc</string>
+    <string name="battery_tips_STATUS_CHARGING">Đang sạc</string>
+    <string name="battery_tips_STATUS_DISCHARGING">Đang xả</string>
+    <string name="battery_tips_NOT_CHARGING">Chưa sạc</string>
+    <string name="battery_tips_STATUS_FULL">Đã sạc đầy</string>
+    <string name="battery_tips_STATUS_UNKNOWN">Không rõ trạng thái</string>
+    <string name="battery_tips_HEALTH_UNKNOWN">Lỗi không xác định</string>
+    <string name="battery_tips_HEALTH_GOOD">Tình trạng tốt</string>
+    <string name="battery_tips_HEALTH_DEAD">Pin hết điện</string>
+    <string name="battery_tips_HEALTH_OVER_VOLTAGE">Điện áp pin quá cao</string>
+    <string name="battery_tips_HEALTH_OVERHEAT">Pin quá nhiệt</string>
+    <string name="battery_tips_level">Mức pin chính là</string>
+    <string name="battery_tips_voltage">Điện áp là</string>
+    <string name="battery_tips_temperature">Nhiệt độ là</string>
+    <string name="battery_tips_extra_level">Mức pin tay cầm:</string>
+    <string name="battery_tips_extra_dl">Dòng điện pin tay cầm:</string>
+
+
+    <string name="title_activity_fingerprint">Nhận dạng vân tay</string>
+    <string name="fingerprint_tab_identification">Nhận dạng</string>
+    <string name="fingerprint_tab_acquisition">Thu thập</string>
+    <string name="fingerprint_title_page_id">ID lưu trữ</string>
+    <string name="fingerprint_title_page_mode">Chế độ</string>
+    <string name="fingerprint_title_page_mode_1">Mặc định</string>
+    <string name="fingerprint_title_page_mode_2">ISO</string>
+    <string name="fingerprint_title_name">Tên người dùng</string>
+    <string name="fingerprint_dailog_title">Thông báo</string>
+    <string name="fingerprint_dailog_msg">Bạn có chắc muốn xóa sạch?</string>
+    <string name="fingerprint_dailog_ok">Đồng ý</string>
+    <string name="fingerprint_dailog_no">Hủy</string>
+    <string name="fingerprint_btn_save">Thu thập vân tay</string>
+    <string name="fingerprint_btn_save_stop">Dừng thu thập</string>
+    <string name="fingerprint_btn_identification">Nhận dạng vân tay</string>
+    <string name="fingerprint_msg_page_id_not_null">ID lưu trữ không được để trống</string>
+    <string name="fingerprint_msg_name_not_null">Tên người dùng không được để trống</string>
+    <string name="fingerprint_msg_page_id_need_digits">ID lưu trữ phải là số</string>
+    <string name="fingerprint_msg_page_id_need_0_to_254">ID lưu trữ phải trong khoảng 0~254</string>
+    <string name="fingerprint_msg_acq_succ">Thu thập thành công</string>
+    <string name="fingerprint_msg_acq_fail">Thu thập thất bại</string>
+    <string name="fingerprint_title_show_img">Ảnh</string>
+    <string name="fingerprint_title_show_imgiso">Ảnh (ISO)</string>
+    <string name="fingerprint_title_auto_acquisition">Tự động</string>
+    <string name="fingerprint_title_get_img_fail">Lấy ảnh vân tay thất bại</string>
+    <string name="fingerprint_msg_init_fail">Khởi tạo module thất bại</string>
+
+    <string name="rfid_msg_upgrade_fail">Nâng cấp RFID thất bại</string>
+    <string name="rfid_msg_upgrade_succ">Nâng cấp RFID thành công</string>
+
+    <string name="psam_msg_upgrade_fail">Nâng cấp PSAM thất bại</string>
+    <string name="psam_msg_upgrade_succ">Nâng cấp PSAM thành công</string>
+
+
+    <string name="fingerprint_msg_ident_fail">Xác thực thất bại</string>
+    <string name="fingerprint_msg_ident_succ">Xác thực thành công</string>
+    <string name="fingerprint_title_score">Điểm khớp</string>
+    <string name="fingerprint_tab_history">Dữ liệu</string>
+    <string name="fingerprint_tab_set">Thiết lập</string>
+    <string name="fingerprint_btn_import">Nhập module</string>
+    <string name="fingerprint_btn_clear">Đặt lại module</string>
+    <string name="fingerprint_msg_import_fail">Nhập thất bại (succ:%1$d,fail:%2$d)</string>
+    <string name="fingerprint_msg_import_succ">Nhập thành công</string>
+    <string name="fingerprint_msg_sure_clear">Bạn có chắc muốn đặt lại?</string>
+    <string name="fingerprint_msg_clear_fail">Đặt lại thất bại</string>
+    <string name="fingerprint_msg_clear_succ">Đặt lại thành công</string>
+    <string name="fingerprint_title_index">Số thứ tự</string>
+    <string name="fingerprint_title_pageid">ID trang</string>
+    <string name="fingerprint_title_uname">Tên</string>
+    <string name="fingerprint_title_create">Thời gian thu thập</string>
+    <string name="fingerprint_title_local_num">Số vân tay cục bộ:</string>
+    <string name="fingerprint_title_model_num">Số vân tay trong module:</string>
+    <string name="fingerprint_menu_del">Xóa bỏ</string>
+    <string name="fingerprint_menu_delall">Xóa sạch</string>
+
+    <string name="fingerprint_btn_set_PSW">Thiết lập mã xác thực</string>
+    <string name="fingerprint_btn_Vfy_PSW">Kiểm tra mã xác thực</string>
+    <string name="fingerprint_title_PSW">Mã xác thực</string>
+
+    <string name="fingerprint_title_threshold">Ngưỡng so khớp</string>
+    <string name="fingerprint_title_packet_size">Kích thước gói</string>
+
+    <string name="fingerprint_btn_set_Threshold">Thiết lập ngưỡng</string>
+    <string name="fingerprint_btn_get_Threshold">Lấy ngưỡng</string>
+
+
+    <string name="fingerprint_btn_set_Baudrate">Thiết lập baud rate</string>
+    <string name="fingerprint_btn_get_Baudrate">Lấy baud rate</string>
+
+    <string name="fingerprint_btn_reinit">Khởi tạo lại</string>
+
+    <string name="fingerprint_btn_set_PacketSize">Thiết lập kích thước gói</string>
+    <string name="fingerprint_btn_get_PacketSize">Lấy kích thước gói</string>
+
+
+    <string name="fingerprint_msg_set_threshold_succ">Thiết lập ngưỡng so khớp thành công</string>
+    <string name="fingerprint_msg_set_threshold_fail">Thiết lập ngưỡng so khớp thất bại</string>
+
+    <string name="fingerprint_msg_set_Baudrate_succ">Thiết lập baud rate thành công</string>
+    <string name="fingerprint_msg_set_Baudrate_fail">Thiết lập baud rate thất bại</string>
+
+
+    <string name="fingerprint_msg_set_PacketSize_succ">Thiết lập kích thước gói thành công</string>
+    <string name="fingerprint_msg_set_PacketSize_fail">Thiết lập kích thước gói thất bại</string>
+
+
+    <string name="fingerprint_msg_set_PSW_succ">Thiết lập mật khẩu thành công</string>
+    <string name="fingerprint_msg_set_PSW_fail">Thiết lập mật khẩu thất bại</string>
+
+
+    <string name="fingerprint_msg_verify_PSW_succ">Kiểm tra mật khẩu thành công</string>
+    <string name="fingerprint_msg_verify_PSW_fail">Kiểm tra mật khẩu thất bại</string>
+
+    <string name="network_msg_operator_is_null">Không có thông tin nhà mạng</string>
+    <string name="file_title_sel_file">Chọn file</string>
+    <string name="file_title_sel_file_confirm">Xác nhận chọn file này?</string>
+    <string name="file_btn_confirm">Đồng ý</string>
+    <string name="file_btn_cancel">Hủy</string>
+    <string name="file_msg_cancel">Bỏ chọn</string>
+    <string name="ping_msg_not_null">Không được để trống</string>
+    <string name="gps_title_tip">Thông báo</string>
+    <string name="gps_msg_gps_not_open">GPS chưa bật, có muốn bật không?</string>
+    <string name="gps_btn_yes">Có</string>
+    <string name="gps_btn_no">Không</string>
+    <string name="bluetooth_title_tip">Thông báo</string>
+    <string name="bluetooth_msg_not_adapter">Không có thiết bị Bluetooth đã ghép đôi, vui lòng ghép đôi trước.</string>
+    <string name="bluetooth_btn_yes">Có</string>
+    <string name="bluetooth_btn_no">Không</string>
+    <string name="bluetooth_msg_connection_failed">Kết nối thất bại, vui lòng kiểm tra thiết bị có đang được sử dụng không</string>
+    <string name="lf_title_card_type">Loại thẻ:</string>
+    <string name="lf_msg_scan_fail">Đọc thất bại</string>
+    <string name="lf_title_pageid">ID trang:</string>
+    <string name="lf_title_data">Dữ liệu:</string>
+    <string name="lf_title_write">Ghi vào</string>
+    <string name="lf_title_read">Đọc ra</string>
+    <string name="lf_msg_data_not_null">Dữ liệu không được để trống</string>
+    <string name="lf_msg_data_not_hex4">Vui lòng nhập 4 byte HEX</string>
+    <string name="lf_msg_write_succ">Ghi thành công</string>
+    <string name="lf_msg_write_fail">Ghi thất bại</string>
+    <string name="lf_msg_data_page_id_err_em4305">Chỉ ghi được dữ liệu vào các trang 0, 3, 5~13</string>
+    <string name="title_activity_lf">RFID_LF</string>
+    <string name="title_activity_needle">Thẻ ống tiêm</string>
+    <string name="title_activity_volum">Cài đặt âm lượng</string>
+    <string name="volum_title_voice_call">Âm lượng cuộc gọi</string>
+    <string name="volum_title_systen">Âm lượng hệ thống</string>
+    <string name="volum_title_voice_ring">Âm lượng chuông</string>
+    <string name="volum_title_voice_music">Âm lượng nhạc</string>
+    <string name="volum_title_voice_notification">Âm lượng thông báo</string>
+    <string name="volum_title_voice_alarm">Âm lượng báo thức</string>
+    <string name="app_msg_init">Đang khởi tạo module...</string>
+
+
+    <string name="app_msg_Upgrade">Đang nâng cấp...\nVui lòng không thoát để tránh hỏng phần cứng!</string>
+
+
+    <string name="title_activity_light_and_psensor">Cảm biến</string>
+    <string name="lp_btn_open">Bật</string>
+    <string name="lp_btn_auto">Tự động</string>
+    <string name="lp_btn_stop">Dừng</string>
+    <string name="lp_btn_close">Đóng</string>
+    <string name="lp_title_r">Đỏ</string>
+    <string name="lp_title_g">Xanh lá</string>
+    <string name="lp_title_b">Xanh dương</string>
+    <string name="lp_title_light">Đèn báo</string>
+    <string name="lp_title_sensor">Cảm biến</string>
+    <string name="lp_title_brightness">Độ sáng màn hình</string>
+
+    <string name="lp_title_gyroscope">Con quay hồi chuyển</string>
+    <string name="lp_title_compass">La bàn</string>
+
+    <string name="lp_title_psensor">Giá trị cảm biến khoảng cách:</string>
+    <string name="lp_title_lightsensor">Giá trị cảm biến ánh sáng:</string>
+    <string name="led_action_open">Bật đèn phụ</string>
+    <string name="led_action_close">Tắt đèn phụ</string>
+    <string name="led_msg_open_fail">Bật đèn phụ thất bại</string>
+    <string name="led_msg_close_fail">Tắt đèn phụ thất bại</string>
+    <string name="gs_msg_not_one">Vui lòng chọn module chức năng</string>
+    <string name="title_activity_bdnav">BeiDou</string>
+    <string name="bd_msg_Locate_succ">Định vị thành công</string>
+    <string name="bd_msg_Locateing">Đang định vị...</string>
+    <string name="bd_msg_Locate_stop">Kết thúc định vị</string>
+    <string name="bd_msg_title_satellite_signal">Tín hiệu vệ tinh</string>
+    <string name="bd_title_Longitude">Kinh độ:</string>
+    <string name="bd_title_Latitude">Vĩ độ:</string>
+    <string name="bd_title_SatelliteCount">Số vệ tinh kết nối:</string>
+    <string name="bd_title_Altitude">Độ cao:</string>
+    <string name="bd_title_bdStatus">Trạng thái:</string>
+    <string name="bd_title_Time">Thời gian định vị:</string>
+    <string name="bd_title_gps">GPS</string>
+    <string name="bd_title_bd">BD</string>
+    <string name="bd_title_gb">GPS &#038; BD</string>
+    <string name="bd_title_cold">Khởi động nguội</string>
+    <string name="bd_title_warm">Khởi động ấm</string>
+    <string name="bd_title_hot">Khởi động nóng</string>
+    <string name="title_activity_iso14443_a4_cpu">14443A CPU</string>
+    <string name="b14443_title_cmd">Lệnh</string>
+    <string name="b14443_title_rev">Dữ liệu</string>
+    <string name="b14443_title_init">Khởi tạo</string>
+    <string name="b14443_title_send">Gửi</string>
+    <string name="b14443_title_getid">Lấy UID</string>
+    <string name="b14443_title_auto">Tự động</string>
+    <string name="b14443_title_stop">Dừng</string>
+    <string name="b14443_msg_rats">Lỗi RATS và PPS</string>
+    <string name="b14443_msg_num">Số thẻ CPU</string>
+    <string name="b14443_msg_rev">Mã trả về RATS</string>
+    <string name="b14443_msg_send_err">Lỗi gửi lệnh</string>
+    <string name="b14443_msg_init_err">Lấy số thẻ thất bại</string>
+    <string name="b14443_msg_uid_err">Lấy UID thất bại</string>
+    <string name="b14443_msg_uid">UID:</string>
+    <string name="title_activity_iso14443b">14443B</string>
+    <string name="b14443_msg_reset_err">Khởi tạo thất bại</string>
+    <string name="b14443_msg_data">Dữ liệu trả về khi khởi tạo</string>
+    <string name="b14443_msg_cmd_data">Dữ liệu trả về của lệnh</string>
+    <string name="update_msg_unmount">Không tải được file cài đặt, vui lòng kiểm tra thẻ SD đã gắn chưa</string>
+    <string name="update_msg_checking">Đang kiểm tra, vui lòng chờ...</string>
+    <string name="update_msg_diag_title">Thông báo hệ thống</string>
+    <string name="update_msg_curr_new">Bạn đang dùng phiên bản mới nhất</string>
+    <string name="update_msg_version_info_fail">Không lấy được thông tin cập nhật phiên bản</string>
+    <string name="update_title_ok">Đồng ý</string>
+    <string name="update_title_cancel">Hủy</string>
+    <string name="update_msg_diag_title_two">Cập nhật phiên bản phần mềm</string>
+    <string name="update_title_update_now">Cập nhật ngay</string>
+    <string name="update_title_update_last">Để sau</string>
+    <string name="update_msg_updateing">Đang tải phiên bản mới</string>
+    <string name="title_activity_psam">PSAM</string>
+    <string name="psam_title_voltage">Điện áp</string>
+    <string name="psam_title_parameter">Tham số</string>
+    <string name="psam_title_baud">Baud rate</string>
+    <string name="psam_title_cmd">Lệnh</string>
+    <string name="psam_title_data">Dữ liệu</string>
+    <string name="psam_title_send">Gửi</string>
+    <string name="psam_title_set">Thiết lập</string>
+    <string name="psam_title_clear">Xóa</string>
+
+
+    <string name="psam_title_save">Lưu bản ghi</string>
+
+    <string name="psam_title_card_1">Khe thẻ 1</string>
+    <string name="psam_title_card_2">Khe thẻ 2</string>
+
+
+    <string name="psam_title_tips">Bản ghi được lưu trong thư mục handset/PSAM.</string>
+
+    <string name="psam_msg_fail">Thao tác thất bại</string>
+    <string name="title_activity_analog_call">Mô phỏng cuộc gọi</string>
+    <string name="title_analog_call_touch_on">Giữ để ghi âm</string>
+    <string name="title_analog_call_touch_off">Thả để phát</string>
+    <string name="title_activity_camera">Máy ảnh</string>
+    <string name="camera_alert">Thiết bị chỉ có một camera!</string>
+    <string name="switch_cam">Chuyển camera</string>
+    <string name="camera_none">Thiết bị không có camera!</string>
+
+    <!-- zxing start -->
+    <string name="zxing_app_name">Quét mã bằng camera</string>
+    <string name="app_picker_name">Ứng dụng</string>
+    <string name="bookmark_picker_name">Dấu trang</string>
+    <string name="button_add_calendar">Thêm sự kiện vào lịch</string>
+    <string name="button_add_contact">Thêm liên hệ</string>
+    <string name="button_back">Quay lại</string>
+    <string name="button_book_search">Mở tìm kiếm sách</string>
+    <string name="button_cancel">Hủy</string>
+    <string name="button_custom_product_search">Tìm kiếm tùy chỉnh</string>
+    <string name="button_dial">Gọi điện</string>
+    <string name="button_done">Hoàn tất</string>
+    <string name="button_email">Gửi email</string>
+    <string name="button_get_directions">Lấy địa chỉ</string>
+    <string name="button_google_shopper">Google Shopping</string>
+    <string name="button_mms">Gửi MMS</string>
+    <string name="button_ok">Đồng ý</string>
+    <string name="button_open_browser">Mở trình duyệt</string>
+    <string name="button_product_search">Mở tìm kiếm sản phẩm</string>
+    <string name="button_search_book_contents">Tìm nội dung sách</string>
+    <string name="button_share_app">Chia sẻ ứng dụng</string>
+    <string name="button_share_bookmark">Chia sẻ dấu trang</string>
+    <string name="button_share_by_email">Chia sẻ qua email</string>
+    <string name="button_share_by_sms">Chia sẻ qua SMS</string>
+    <string name="button_share_clipboard">Chia sẻ clipboard</string>
+    <string name="button_share_contact">Chia sẻ liên hệ</string>
+    <string name="button_show_map">Hiển thị bản đồ</string>
+    <string name="button_sms">Gửi SMS</string>
+    <string name="button_web_search">Tìm kiếm web</string>
+    <string name="button_wifi">Kết nối đến mạng</string>
+    <string name="contents_contact">Thông tin liên hệ</string>
+    <string name="contents_email">Địa chỉ email</string>
+    <string name="contents_location">Tọa độ địa lý</string>
+    <string name="contents_phone">Số điện thoại</string>
+    <string name="contents_sms">Địa chỉ SMS</string>
+    <string name="contents_text">Văn bản thuần</string>
+    <string name="history_clear_one_history_text">Xóa bỏ</string>
+    <string name="history_clear_text">Xóa lịch sử</string>
+    <string name="history_email_title">Lịch sử trình quét mã vạch</string>
+    <string name="history_empty">Trống</string>
+    <string name="history_empty_detail">Chưa có mã vạch nào được quét</string>
+    <string name="history_send">Gửi lịch sử</string>
+    <string name="history_title">Lịch sử</string>
+    <string name="menu_encode_mecard">Dùng MECARD</string>
+    <string name="menu_encode_vcard">Dùng vCard</string>
+    <string name="menu_help">Trợ giúp</string>
+    <string name="menu_history">Lịch sử</string>
+    <string name="menu_settings">Thiết lập</string>
+    <string name="menu_share">Chia sẻ</string>
+    <string name="msg_bulk_mode_scanned">Quét hàng loạt: đã tìm thấy mã vạch và đã lưu</string>
+    <string name="msg_camera_framework_bug">Rất tiếc, camera Android gặp sự cố. Bạn có thể cần khởi động lại thiết bị.</string>
+    <string name="msg_default_format">Định dạng</string>
+    <string name="msg_default_meta">Siêu dữ liệu</string>
+    <string name="msg_default_mms_subject">Hi</string>
+    <string name="msg_default_status">Vui lòng đặt mã vạch vào trong khung để quét.  </string>
+    <string name="msg_default_time">Thời gian</string>
+    <string name="msg_default_type">Loại</string>
+    <string name="msg_encode_contents_failed">Không thể tạo mã vạch từ dữ liệu hiện có.   </string>
+    <string name="msg_google_books">Google Sách</string>
+    <string name="msg_google_product">Google Shopping</string>
+    <string name="msg_google_shopper_missing">Chưa cài Google Shopping</string>
+    <string name="msg_install_google_shopper">Google Shopping là ứng dụng kết hợp quét mã vạch và so sánh giá, không dùng trình duyệt. Bạn muốn thử không?</string>
+    <string name="msg_intent_failed">Rất tiếc, không mở được phần mềm cần thiết. Nội dung mã vạch có thể không hợp lệ.</string>
+    <string name="msg_redirect">Chuyển hướng</string>
+    <string name="msg_sbc_book_not_searchable">Rất tiếc, không tìm thấy sách này.</string>
+    <string name="msg_sbc_failed">Rất tiếc, đã gặp lỗi khi tìm kiếm.</string>
+    <string name="msg_sbc_no_page_returned">Không có trang nào trả về</string>
+    <string name="msg_sbc_page">Trang</string>
+    <string name="msg_sbc_results">Kết quả</string>
+    <string name="msg_sbc_searching_book">Tìm sách…</string>
+    <string name="msg_sbc_snippet_unavailable">Trích đoạn không khả dụng</string>
+    <string name="msg_sbc_unknown_page">Trang không xác định</string>
+    <string name="msg_share_explanation">Bạn có thể chia sẻ bằng cách hiển thị mã vạch trên điện thoại của mình và dùng điện thoại khác quét mã này</string>
+    <string name="msg_share_subject_line">Đây là nội dung mã vạch tôi đã quét</string>
+    <string name="msg_share_text">Hoặc nhập văn bản</string>
+    <string name="msg_sure">Bạn có chắc không?</string>
+    <string name="msg_unmount_usb">Rất tiếc, không truy cập được thẻ SD.</string>
+    <string name="preferences_actions_title">Khi tìm thấy mã vạch</string>
+    <string name="preferences_auto_focus_title">Dùng tự động lấy nét</string>
+    <string name="preferences_bulk_mode_summary">Quét liên tục và lưu nhiều mã vạch</string>
+    <string name="preferences_bulk_mode_title">Chế độ quét hàng loạt</string>
+    <string name="preferences_copy_to_clipboard_title">Sao chép vào clipboard</string>
+    <string name="preferences_custom_product_search_summary" formatted="false">Thay thế: ％s=nội dung, ％f=định dạng, ％t=loại</string>
+    <string name="preferences_custom_product_search_title">URL tìm kiếm tùy chỉnh</string>
+    <string name="preferences_decode_1D_title">Quét mã vạch 1D</string>
+    <string name="preferences_decode_Data_Matrix_title">Quét mã DM</string>
+    <string name="preferences_decode_QR_title">Quét mã QR</string>
+    <string name="preferences_device_bug_workarounds_title">Cách khắc phục sự cố thiết bị</string>
+    <string name="preferences_disable_continuous_focus_summary">Chỉ dùng chế độ lấy nét chuẩn</string>
+    <string name="preferences_disable_continuous_focus_title">Không lấy nét liên tục</string>
+    <string name="preferences_disable_exposure_title">Không phơi sáng</string>
+    <string name="preferences_front_light_summary">Bật đèn trước khi có thể</string>
+    <string name="preferences_front_light_title">Đèn trước</string>
+    <string name="preferences_general_title">Cài đặt chung</string>
+    <string name="preferences_name">Thiết lập</string>
+    <string name="preferences_play_beep_title">Âm thanh thông báo</string>
+    <string name="preferences_remember_duplicates_summary">Lưu cả bản ghi trùng trong lịch sử</string>
+    <string name="preferences_remember_duplicates_title">Ghi nhớ bản trùng</string>
+    <string name="preferences_result_title">Cài đặt kết quả</string>
+    <string name="preferences_scanning_title">Chọn loại mã vạch</string>
+    <string name="preferences_search_country">Quốc gia tìm kiếm</string>
+    <string name="preferences_supplemental_summary">Thử tìm thêm thông tin về nội dung mã vạch</string>
+    <string name="preferences_supplemental_title">Tìm thêm thông tin</string>
+    <string name="preferences_try_bsplus">Thử Barcode Scanner+</string>
+    <string name="preferences_try_bsplus_summary">Tăng cường tính năng và giao diện mới</string>
+    <string name="preferences_vibrate_title">Rung</string>
+    <string name="result_address_book">Đã tìm thấy thông tin liên hệ</string>
+    <string name="result_calendar">Đã tìm thấy sự kiện lịch</string>
+    <string name="result_email_address">Đã tìm thấy địa chỉ email</string>
+    <string name="result_geo">Đã tìm thấy tọa độ địa lý</string>
+    <string name="result_isbn">Đã tìm thấy sách</string>
+    <string name="result_product">Đã tìm thấy sản phẩm</string>
+    <string name="result_sms">Đã tìm thấy địa chỉ SMS</string>
+    <string name="result_tel">Đã tìm thấy số điện thoại</string>
+    <string name="result_text">Đã tìm thấy văn bản thuần</string>
+    <string name="result_uri">Đã tìm thấy URL</string>
+    <string name="result_wifi">Đã phát hiện cấu hình mạng</string>
+    <string name="sbc_name">Tìm kiếm Google Sách</string>
+    <string name="share_name">Chia sẻ qua mã vạch</string>
+    <string name="wifi_changing_network">Đang yêu cầu kết nối mạng\u2026</string>
+    <string name="wifi_ssid_label">SSID mạng</string>
+    <string name="wifi_type_label">Loại</string>
+
+    <!-- zxing end -->
+
+
+    <string name="title_activity_auto_run_network">Tự động kiểm tra mạng</string>
+
+    <string name="desfire_title_scan">Tìm thẻ</string>
+    <string name="desfire_title_back">Lên một cấp</string>
+    <string name="desfire_title_pwd">Mật khẩu</string>
+    <string name="desfire_title_pwd_tip">Số thập lục phân 1~6 ký tự</string>
+    <string name="desfire_ms_pwd_not_null">Mật khẩu không được để trống</string>
+    <string name="desfire_title_properties">Thuộc tính</string>
+    <string name="desfire_title_change_pwd">Đổi mật khẩu</string>
+    <string name="desfire_title_get_version">Phiên bản</string>
+    <string name="desfire_title_add_app">Tạo ứng dụng mới</string>
+    <string name="desfire_title_format">Định dạng lại</string>
+    <string name="title_del">Xóa bỏ</string>
+    <string name="desfire_title_add_file">Tạo file mới</string>
+    <string name="desfire_title_sel_app_fail">Chọn ứng dụng thất bại</string>
+    <string name="desfire_msg_pwd_not_hex">Vui lòng nhập số thập lục phân</string>
+    <string name="desfire_msg_pwd_vail_fail">Xác minh thất bại</string>
+    <string name="desfire_msg_get_apps_fail">Lấy ứng dụng thất bại</string>
+    <string name="desfire_msg_get_files_fail">Lấy file thất bại</string>
+
+    <string name="desfire_msg_get_info_fail">Lấy thông tin thất bại</string>
+    <string name="desfire_title_pwd_pro_chg">Có thể sửa thuộc tính mật khẩu</string>
+    <string name="desfire_title_add_del_pwd">Thêm/xóa ứng dụng cần xác minh mật khẩu</string>
+    <string name="desfire_title_oper_pwd">Thao tác ứng dụng cần xác minh mật khẩu</string>
+    <string name="desfire_title_pwd_chg">Có thể sửa mật khẩu</string>
+
+    <string name="desfire_msg_operator_fail">Thao tác thất bại</string>
+    <string name="desfire_msg_operator_succ">Thao tác thành công</string>
+
+    <string name="desfire_title_app_id">ID ứng dụng</string>
+    <string name="desfire_title_file_num">Số lượng file</string>
+    <string name="desfire_title_comm_setting">Cài đặt truyền thông</string>
+    <string name="desfire_title_create">Tạo</string>
+    <string name="desfire_title_modify">Sửa</string>
+
+    <string name="desfire_title_appid_input">Số thập lục phân 3 byte</string>
+    <string name="desfire_msg_id_must_len_3">ID ứng dụng phải là 3 byte</string>
+    <string name="desfire_msg_file_num_must_len_1">Số file phải là 1 byte</string>
+    <string name="desfire_msg_comm_setting_must_len_1">Cài đặt truyền thông phải là 1 byte</string>
+    <string name="desfire_title_file_id">Số hiệu file</string>
+    <string name="desfire_title_file_size">Kích thước file</string>
+    <string name="desfire_title_link_encry">Mã hóa truyền thông</string>
+
+
+    <string-array name="desfire_array_encry">
+        <item>Truyền trong suốt</item>
+        <item>Truyền mã hóa 3DES</item>
+    </string-array>
+    <string name="desfire_title_read_permission">Quyền đọc</string>
+    <string name="desfire_title_write_permission">Quyền ghi</string>
+    <string name="desfire_title_readwrite_permission">Đọc ghi</string>
+    <string name="desfire_title_update_permission">Đổi cài đặt</string>
+
+    <string name="desfire_msg_file_no_less_1">File đã đầy</string>
+    <string name="desfire_ms_filesize_not_null">Kích thước file không được để trống</string>
+    <string name="desfire_title_sta_file">File dữ liệu</string>
+    <string name="desfire_title_value_file">File giá trị</string>
+
+    <string name="desfire_title_value_min">Nhỏ nhất</string>
+    <string name="desfire_title_value_max">Lớn nhất</string>
+    <string name="desfire_title_value_curr">Hiện tại</string>
+    <string name="desfire_ms_not_null">Không được để trống</string>
+    <string name="desfire_title_value_balance">Số tiền còn lại</string>
+    <string name="desfire_title_value_credit">Số tiền nạp</string>
+    <string name="desfire_title_value_debit">Số tiền trừ</string>
+
+    <string name="desfire_title_file">Dữ liệu</string>
+    <string name="desfire_title_card_properties">Thuộc tính thẻ</string>
+    <string name="desfire_title_get_card_version">Phiên bản thẻ</string>
+    <string name="desfire_ms_unknown_file">File không rõ loại</string>
+
+    <string name="desfire_title_app_change_pwd">Sửa mật khẩu ứng dụng</string>
+    <string name="desfire_title_app_properties">Thuộc tính ứng dụng</string>
+    <string name="desfire_title_dialog_tips">Thông báo</string>
+    <string name="desfire_title_dialog_tips_msg">Xác nhận thao tác?</string>
+
+    <string name="desfire_title_app_add_del_pwd">Thêm/xóa file cần xác minh mật khẩu</string>
+    <string name="desfire_title_app_oper_pwd">Thao tác file cần xác minh mật khẩu</string>
+    <string name="desfire_title_app_change_pwd_permission">Quyền cần thiết để đổi mật khẩu ứng dụng</string>
+    <string name="desfire_title_app_max_key">Số khóa tối đa</string>
+    <string name="desfire_title_card_click_tip">Bấm để vào</string>
+
+
+    <string name="kettest_msg_broadcast_tip">Quảng bá phím</string>
+    <string name="nfc_msg_no_device">Thiết bị không hỗ trợ NFC!</string>
+    <string name="nfc_msg_no_open">Vui lòng bật NFC trong cài đặt hệ thống trước!</string>
+
+    <string name="nfc_msg_write_tip">Đưa mặt sau điện thoại lại gần thẻ NFC để bắt đầu ghi</string>
+
+    <string name="nfc_title_reader">Đọc ra</string>
+    <string name="nfc_title_writer">Ghi vào</string>
+    <string name="nfc_msg_read_only">NFC Tag chỉ đọc!</string>
+    <string name="nfc_msg_too_long">Nội dung ghi quá dài</string>
+    <string name="nfc_msg_write_succ">Ghi thẻ thành công</string>
+    <string name="nfc_msg_not_support_ndef">Thẻ không hỗ trợ NDEF</string>
+    <string name="nfc_msg_write_exception">Có lỗi xảy ra, ghi thất bại</string>
+    <string name="title_activity_printer">Máy in</string>
+    <string name="printer_msg_low_pager">Máy in hết giấy</string>
+
+
+    <string name="keyboard_title_single">Bàn phím đơn giản</string>
+    <string name="keyboard_title_multiple">Bàn phím đầy đủ</string>
+    <string name="title_activity_er_dsoft">2D (giải mã mềm)</string>
+    <string name="er_dsoft_tab_scan">Quét</string>
+    <string name="er_dsoft_tab_pic">Chụp ảnh</string>
+    <string name="er_dsoft_tab_set">Thiết lập</string>
+
+    <string name="er_dsoft_get_img_data_fail">Lấy dữ liệu ảnh thất bại</string>
+    <string name="er_dsoft_get_img_succ">Đã lưu ảnh vào thư viện</string>
+
+    <string name="er_dsoft_get_Get">Lấy</string>
+    <string name="er_dsoft_get_Set">Thiết lập</string>
+
+    <string name="er_dsoft_Set_succ">Thiết lập thành công</string>
+    <string name="er_dsoft_Set_fail">Thiết lập thất bại</string>
+
+
+    <string name="title_activity_app_setings">Thiết lập</string>
+    <string name="msg_barcode_set">Cài đặt quét mã vạch</string>
+    <string name="msg_barcode_ck">Bật tắt quét khi nhả phím</string>
+    <string name="title_activity_infrared">Hồng ngoại</string>
+    <string name="title_activity_uart">Kiểm tra cổng serial</string>
+    <string name="msg_receive">Nội dung nhận được</string>
+
+    <string name="msg_reboot_count">Số lần khởi động lại:</string>
+    <string name="msg_reboot_complete">Đã hoàn tất:</string>
+    <string name="msg_reboot_set">Số đã đặt:</string>
+
+    <string name="title_UART">Vị trí:</string>
+
+    <string name="title_hex">Thập lục phân</string>
+
+    <string name="msg_init_fail">Mở thất bại</string>
+    <string name="msg_init_succ">Mở thành công</string>
+
+    <string name="msg_free_fail">Đóng thất bại</string>
+    <string name="msg_free_succ">Đóng thành công</string>
+
+    <string name="msg_file_format_err">Định dạng file không đúng</string>
+
+    <string name="title_Check">Kiểm tra:</string>
+    <string name="title_id_power">Giá trị điện năng</string>
+    <string name="title_97_infrared">Chuẩn 97</string>
+    <string name="title_07_infrared">Chuẩn 07</string>
+    <string name="title_elapsed_time">Thời gian thực hiện</string>
+    <string name="title_power_id">Số công tơ</string>
+
+
+    <!-- Mới thêm -->
+    <string name="myMenu">Menu</string>
+    <string name="normal_set">Cài đặt module chung</string>
+    <string name="R2000_set">Cài đặt riêng cho R2000</string>
+    <string name="uhf_btn_setLinkParams">Thiết lập tham số liên kết</string>
+    <string name="uhf_btn_getLinkParams">Lấy tham số liên kết</string>
+    <string name="tagFocus">Bật tagFocus</string>
+    <string name="fastID">Bật FastID</string>
+    <string name="EPC_TID">Bật tìm EPC và TID</string>
+    <string name="tagFocus_off">Tắt tagFocus</string>
+    <string name="fastID_off">Tắt FastID</string>
+    <string name="EPC_TID_off">Tắt tìm EPC và TID</string>
+    <string name="btErase">Xóa thẻ</string>
+    <string name="inputData">Vui lòng nhập dữ liệu lưu trữ</string>
+    <string name="setAgreement_succ">Thiết lập giao thức thành công</string>
+    <string name="setAgreement_fail">Thiết lập giao thức thất bại</string>
+    <string name="setQTParams_succ">Thiết lập tham số QT thành công</string>
+    <string name="setQTParams_fail">Thiết lập tham số QT thất bại</string>
+    <string name="getQTParams_succ">Lấy tham số QT thành công</string>
+    <string name="getQTParams_fail">Lấy tham số QT thất bại</string>
+    <string name="please_on">Vui lòng bật thẻ QT trước</string>
+    <string name="button_enable">Kích hoạt</string>
+    <string name="button_disable">Vô hiệu hóa</string>
+    <string name="msg_disable_succ">Vô hiệu hóa thành công</string>
+    <string name="msg_disable_fail">Vô hiệu hóa thất bại</string>
+    <string name="msg_data_hex">Định dạng dữ liệu không đúng</string>
+    <string name="msg_tag_hex">Định dạng mã thẻ không đúng</string>
+    <string name="uhf_msg_r2000_tip">Chức năng này chỉ có tác dụng với module R2000</string>
+    <string name="uhf_msg_set_protocol_succ">Thiết lập giao thức thành công</string>
+    <string name="uhf_msg_set_protocol_fail">Thiết lập giao thức thất bại</string>
+
+    <string name="uhf_msg_set_frehop_succ">Thiết lập điểm tần số thành công</string>
+    <string name="uhf_msg_set_frehop_fail">Thiết lập điểm tần số thất bại</string>
+
+    <string name="uhf_msg_set_succ">Thiết lập thành công</string>
+    <string name="uhf_msg_set_fail">Thiết lập thất bại</string>
+
+    <string name="uhf_msg_get_para_succ">Lấy thành công</string>
+    <string name="uhf_msg_get_para_fail">Lấy thất bại</string>
+
+
+    <string name="uhf_msg_read_pwm_fail">Đọc tỉ lệ chu kỳ làm việc thất bại</string>
+    <string name="uhf_msg_set_pwm_succ">Thiết lập tỉ lệ chu kỳ làm việc thành công</string>
+    <string name="uhf_msg_set_pwm_fail">Thiết lập tỉ lệ chu kỳ làm việc thất bại</string>
+
+    <string name="uhf_msg_set_filter_fail">Thiết lập lọc thất bại</string>
+    <string name="uhf_msg_set_filter_fail2">Thiết lập lọc thất bại (sai độ dài)</string>
+    <string name="uhf_msg_set_filter_succ">Thiết lập lọc thành công</string>
+
+    <string name="uhf_msg_set_power_fail">Thiết lập công suất thất bại</string>
+    <string name="uhf_msg_set_power_succ">Thiết lập công suất thành công</string>
+    <string name="uhf_msg_read_power_fail">Đọc công suất thất bại</string>
+    <string name="uhf_msg_read_power_succ">Đọc công suất thành công</string>
+
+    <string name="China">Trung Quốc</string>
+    <string name="Europe">Châu Âu</string>
+    <string name="America">Mỹ</string>
+    <string name="Others">Khác</string>
+    <string name="freHopType">Loại điểm tần số:</string>
+
+    <string name="uhf_msg_filter_addr_must_decimal">Địa chỉ lọc phải là số thập phân</string>
+    <string name="uhf_msg_filter_len_must_decimal">Độ dài lọc phải là số thập phân</string>
+    <string name="time_d_s">time：%f s</string>
+
+    <string name="GB_tag_lock">Lock chuẩn GB/GJB</string>
+    <string name="storageArea">Vùng lưu trữ:</string>
+    <string name="user_area_number">Số hiệu vùng người dùng:</string>
+    <string name="configure">Cấu hình:</string>
+    <string name="action">Hành động:</string>
+
+    <string name="start_location">Bắt đầu định vị</string>
+    <string name="stop_location">Dừng định vị</string>
+    <string name="location">Định vị</string>
+
+    <string name="uhf_msg_upgrade_fail">Nâng cấp UHF thất bại</string>
+    <string name="uhf_msg_upgrade_succ">Nâng cấp UHF thành công</string>
+    <string name="action_rfid_upgrader">Nâng cấp firmware</string>
+    <string name="export">Xuất dữ liệu</string>
+
+    <string name="uhf_radar_loaction">Radar</string>
+    <string name="uhf_msg_no_Sensor">Thiết bị không hỗ trợ cảm biến hướng</string>
+    <string name="uhf_msg_no_Bluetooth">Bluetooth chưa kết nối</string>
+    <string name="uhf_located_angle">Góc phương vị:</string>
+    <string name="uhf_tag_count">Số lượng thẻ:</string>
+    <string name="uhf_locating_tag_value">Tín hiệu thẻ định vị:</string>
+    <string name="uhf_not_support_rssi">Vui lòng bật công tắc rssi trong cài đặt!</string>
+    <string name="searchRange">Phạm vi tìm kiếm</string>
+
+    <string name="btn_light_single">Bật sáng thẻ</string>
+    <string name="btn_light_continuous">Bật sáng liên tục</string>
+    <string name="btn_light_stop">Dừng bật sáng</string>
+
+    <string name="tvMode_hint">Chế độ làm việc</string>
+    <string name="uhf_title_power_hint">Công suất đầu ra</string>
+    <string name="tvFreHop_hint">Điểm tần số</string>
+    <string name="tvProtocol_hint">Giao thức</string>
+    <string name="uhf_title_link_hint">Tham số liên kết</string>
+    <string name="tvPtr_hint">Địa chỉ</string>
+    <string name="tvLen_hint">Độ dài</string>
+    <string name="tvData_Read_hint">Nội dung dữ liệu</string>
+    <string name="tvBank_hint">Vùng nhớ</string>
+    <string name="tvAccessPwd_hint">Mật khẩu truy cập</string>
+    <string name="tvData_Write_hint">Dữ liệu ghi</string>
+    <string name="tvLockCode_hint">Mã khóa</string>
+    <string name="storageArea_hint">Vùng lưu trữ</string>
+    <string name="user_area_number_hint">Số hiệu vùng người dùng</string>
+    <string name="configure_hint">Cấu hình</string>
+    <string name="action_hint">Hành động</string>
+    <string name="tvOption_Read_hint">Chế độ đọc</string>
+    <string name="tvBank2_Read_hint">Vùng nhớ</string>
+    <string name="tvPtr2_Read_hint">Địa chỉ</string>
+    <string name="tvLen2_Read_hint">Độ dài</string>
+    <string name="check_in_mode">Check-in/out</string>
+    <string name="sync_tab">Đồng bộ</string>
+    <string name="sync_device_name">Tên máy</string>
+    <string name="sync_save">Lưu</string>
+    <string name="sync_saved">Đã lưu</string>
+    <string name="sync_status">Máy này: %1$s · %2$d lượt</string>
+    <string name="sync_peers">Các máy cùng Wi-Fi:</string>
+    <string name="sync_no_peers">Chưa thấy máy nào khác</string>
+    <string name="sync_offline">(mất kết nối)</string>
+    <string name="sync_clock_skew">lệch giờ %1$d giây</string>
+    <string name="sync_export">Xuất CSV</string>
+    <string name="sync_exported">Đã lưu %1$s</string>
+    <string name="sync_export_failed">Xuất lỗi: %1$s</string>
+    <string name="qr_scan">Quét QR (hoặc bấm cò)</string>
+    <string name="qr_hint">Quét mã QR để check-in / check-out</string>
+    <string name="qr_scanning">Đang quét…</string>
+    <string name="qr_checked_in">VÀO ✓  %1$s</string>
+    <string name="qr_checked_out">RA ✓  %1$s</string>
+    <string name="qr_cooldown">Mã này vừa quét, chờ 30 giây</string>
+    <string name="qr_error">Lỗi QR: %1$s</string>
+    <string name="qr_save_failed">Không lưu được: %1$s</string>
+    <string name="qr_busy_rfid">Hãy dừng quét RFID trước</string>
+    <string name="tid_user_mode">EPC + TID</string>
+    <string name="tid_user_mode_failed">Không chuyển được sang chế độ EPC+TID</string>
+    <string name="scan_reserved">Kèm Reserved</string>
+    <string name="scan_reserved_pwd_hint">Mật khẩu truy cập (8 hex)</string>
+    <string name="scan_reserved_mode_failed">Không chuyển được sang chế độ EPC+TID+Reserved</string>
+    <string name="scan_reserved_pwd_invalid">Mật khẩu phải đủ 8 ký tự hex</string>
+    <string name="rl_tab">Khoá đọc</string>
+    <string name="rl_scan_one">Quét 1 thẻ</string>
+    <string name="rl_pwd">Mật khẩu truy cập (hiện tại)</string>
+    <string name="rl_new_pwd">Mật khẩu mới (8 ký tự hex, vd 12345678)</string>
+    <string name="rl_check">Kiểm tra khoá đọc</string>
+    <string name="rl_write_pwd">Ghi mật khẩu mới vào thẻ</string>
+    <string name="rl_lock">Khoá vùng mật khẩu</string>
+    <string name="rl_unlock">Mở khoá</string>
+    <string name="rl_no_tag">Không thấy thẻ trong 3 giây. Đưa thẻ sát đầu máy rồi thử lại</string>
+    <string name="rl_no_reader">Đầu đọc UHF chưa sẵn sàng</string>
+    <string name="rl_need_epc">Nhập EPC hoặc bấm Quét 1 thẻ trước</string>
+    <string name="rl_write_ok">Mật khẩu truy cập giờ là %1$s</string>
+    <string name="rl_write_fail">Ghi mật khẩu lỗi (%1$s)</string>
+    <string name="rl_lock_ok">Thành công</string>
+    <string name="rl_lock_fail">Thất bại (mã lỗi %1$d)</string>
+    <string name="rl_zero_pwd_warn">Chú ý: mật khẩu đang là 00000000, ai cũng mở khoá được. Nên ghi mật khẩu trước.</string>
+    <string name="rl_check_note">EPC và TID luôn đọc được (chuẩn Gen2). SDK này không gửi được lệnh BlockReadLock riêng của Alien Higgs-3; ở đây chỉ xem block USER nào đang bị khoá đọc. Block có mật khẩu vẫn không đọc được thì có thể chip không có block đó.</string>
+    <string name="rl_tag_unreachable">Không liên lạc được với thẻ %1$s (lỗi %2$d). Đưa đúng thẻ này sát đầu máy, hoặc bấm Quét 1 thẻ lại nếu đã đổi thẻ khác.</string>
+    <string name="rl_tries">Số lần thử: %1$d</string>
+    <string name="rl_actual_pwd">Mật khẩu thực tế trên thẻ: %1$s (đã điền vào ô mật khẩu hiện tại)</string>
+    <string name="rl_actual_pwd_unknown">Không đọc lại được mật khẩu. Có thể là %1$s, %2$s hoặc lẫn cả hai (ghi dở dang).</string>
+    <string name="pm_on">Bật Protected Mode</string>
+    <string name="pm_off">Tắt Protected Mode</string>
+    <string name="pm_need_pwd">Protected Mode cần access password khác 00000000. Hãy ghi mật khẩu trước.</string>
+    <string name="pm_need_impinj">Protected Mode chỉ dùng cho chip Impinj (thẻ này: %1$s). Bấm Quét 1 thẻ hoặc Kiểm tra trước để app biết TID.</string>
+    <string name="pm_confirm">Chip: %1$s\nTID: %2$s\n\nSau khi bật, thẻ sẽ KHÔNG hiện khi quét nữa. Muốn tắt phải có mật khẩu %3$s. Quên mật khẩu là mất thẻ.\n\nBật không?</string>
+    <string name="pm_on_ok">Đã bật Protected Mode (mật khẩu %1$s)</string>
+    <string name="pm_off_ok">Đã tắt Protected Mode</string>
+    <string name="pm_seen">Quét thử: vẫn thấy thẻ</string>
+    <string name="pm_not_seen">Quét thử: KHÔNG thấy thẻ</string>
+    <string name="pr_tab">Đọc protected</string>
+    <string name="pr_pwd">Mật khẩu truy cập của thẻ protected</string>
+    <string name="pr_clear">Xoá</string>
+    <string name="pr_zero_pwd">Thẻ protected luôn có mật khẩu khác 00000000</string>
+    <string name="pr_filter_fail">Không đặt được lệnh Select mật khẩu (lỗi %1$d)</string>
+    <string name="pr_status">Số thẻ: %1$d   lượt đọc: %2$d</string>
+    <string name="pr_waiting">Đang quét… chỉ hiện thẻ Protected Mode có mật khẩu này (và thẻ thường có cùng access password).</string>
+    <string name="pr_hint">Nhập access password đã dùng khi bật Protected Mode, rồi bấm Bắt đầu hoặc bóp cò. Sau khi được tìm thấy, thẻ sẽ hiện với mọi reader cho tới khi mất nguồn.</string>
+    <string name="pr_sweep">Thử các cấu hình Select (~22 giây)</string>
+    <string name="pr_sweep_running">Đang thử từng cấu hình 2 giây… giữ thẻ cách máy 10–30 cm</string>
+    <string name="pr_sweep_found">Đã thấy thẻ với cấu hình đánh dấu ★. Gửi kết quả này cho người làm app.</string>
+    <string name="pr_sweep_none">Không cấu hình nào thấy thẻ. Có lẽ module không phát lệnh Select mật khẩu ra sóng; muốn đọc thẻ thì phải tắt Protected Mode.</string>
+    <string name="pr_tag">TID hoặc EPC của thẻ protected</string>
+    <string name="pr_tag_invalid">Nhập TID hoặc EPC dạng hex (bội số của 4 ký tự)</string>
+    <string name="pr_check">Kiểm tra access password (thẻ vẫn protected)</string>
+    <string name="pr_check_running">Đang thử mật khẩu… giữ thẻ cách máy 10–30 cm</string>
+    <string name="pr_check_ok">ĐÚNG mật khẩu: thẻ đã trả lời (khớp theo %1$s). Protected Mode vẫn bật.</string>
+    <string name="pr_check_fail">Thẻ không trả lời (lỗi %1$d): sai mật khẩu, sai TID/EPC, hoặc thẻ ở xa.</string>
+    <string name="pr_check_ok_short">Mật khẩu đúng</string>
+    <string name="pr_check_fail_short">Sai mật khẩu hoặc không thấy thẻ</string>
+    <string name="rl_block_summary">Tổng: %1$d block khoá đọc, %2$d block không đọc được</string>
+</resources>

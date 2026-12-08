@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- MUI chèn style lúc chạy nên cần 'unsafe-inline' cho style. Script vẫn chỉ từ file của app. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<!-- MUI chèn style lúc chạy nên cần 'unsafe-inline' cho style. Script vẫn chỉ từ file của app. Ảnh sự kiện chỉ từ kho ảnh Fanos. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://storage.fanos.vn https://storage.stg.fanos.vn">
 <title>UHF Agent</title>
 <link rel="stylesheet" href="../dist/ui/main.css">
 </head>

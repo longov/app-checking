@@ -47,7 +47,8 @@
       "ui/**",
       "package.json",
       "build-config.json",
-      "concery.json"
+      "concery.json",
+      ".env"
     ],
     "asarUnpack": [
       "**/*.node"

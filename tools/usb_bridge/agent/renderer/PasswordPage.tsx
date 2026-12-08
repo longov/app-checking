@@ -87,7 +87,7 @@ export function PasswordPage({ status, tags }: Props) {
   const find = async () => {
     setError(null);
     setBusy("find");
-    const started = await window.uhf.scan(true, "", true);
+    const started = await window.uhf.scan(true, false, true);
     if (started.error) {
       setError(started.error);
       setBusy(null);

@@ -47,8 +47,6 @@ import { chipName } from "./tagChip.js";
 import { mono } from "./theme.js";
 
 const LOG_LIMIT = 300;
-/** Mật khẩu đọc Kill/Access lưu trong máy này để mở app lần sau không phải nhập lại. */
-const PASSWORD_KEY = "scanPassword";
 const STICK_TO_BOTTOM_PX = 24;
 const TAB_KEY = "uhf-agent.tab";
 
@@ -423,23 +421,20 @@ function ReadPage({ status, tags, serverBadge, scannerBadge }: { status: Status;
   // Thẻ đọc gần nhất lên đầu.
   const rows = useMemo(() => [...tags].reverse(), [tags]);
 
-  const [password, setPassword] = useState(() => localStorage.getItem(PASSWORD_KEY) ?? "");
-  const passwordInvalid = password !== "" && !/^[0-9A-Fa-f]{8}$/.test(password);
-
-  const changePassword = (value: string) => {
-    const next = value.replace(/[^0-9A-Fa-f]/g, "").slice(0, 8).toUpperCase();
-    setPassword(next);
-    localStorage.setItem(PASSWORD_KEY, next);
-  };
+  // Mật khẩu Kill/Access lấy từ UHF_TAG_PASSWORD ở main process; có đặt thì quét đọc kèm Reserved.
+  const [hasPassword, setHasPassword] = useState(false);
+  useEffect(() => {
+    void window.uhf.hasTagPassword().then(setHasPassword);
+  }, []);
 
   const scan = async (on: boolean) => {
-    const { error } = await window.uhf.scan(on, password);
+    const { error } = await window.uhf.scan(on, hasPassword);
     setScanError(error);
   };
 
-  // verify: đọc kèm Reserved bằng mật khẩu để đối chiếu (chế độ đó đã có TID), không thì chỉ EPC + TID cho đọc nhanh.
-  const startCheckin = async (verify: boolean) => (await window.uhf.scan(true, verify ? password : "", true)).error;
-  const checkin = useConceryCheckin({ scanning, canStart: scannerReady && !scanning, password, onStart: startCheckin, onStop: () => scan(false) });
+  // Check-in luôn đọc kèm Reserved bằng mật khẩu để đối chiếu, và đọc TID.
+  const startCheckin = async () => (await window.uhf.scan(true, true, true)).error;
+  const checkin = useConceryCheckin({ scanning, canStart: scannerReady && !scanning, hasPassword, onStart: startCheckin, onStop: () => scan(false) });
 
   const toggleMode = (mode: CheckInMode) => void window.uhf.setMode(status.mode === mode ? "off" : mode);
 
@@ -469,23 +464,11 @@ function ReadPage({ status, tags, serverBadge, scannerBadge }: { status: Status;
         description="Quét thẻ, điểm danh và xem các thẻ máy quét vừa đọc."
         actions={
           <Stack direction="row" spacing={1} sx={{ alignItems: "flex-start" }}>
-            <TextField
-              size="small"
-              label="Mật khẩu Kill/Access"
-              placeholder="Để trống: không đọc"
-              value={password}
-              onChange={(event) => changePassword(event.target.value)}
-              error={passwordInvalid}
-              helperText={passwordInvalid ? "Cần đủ 8 ký tự hex" : undefined}
-              disabled={scanning}
-              slotProps={{ htmlInput: { spellCheck: false, autoComplete: "off", style: mono } }}
-              sx={{ width: 200 }}
-            />
             <Button
               variant="contained"
               size="small"
               startIcon={<PlayArrowIcon />}
-              disabled={!scannerReady || scanning || passwordInvalid}
+              disabled={!scannerReady || scanning}
               onClick={() => void scan(true)}
               sx={{ height: 40 }}
             >

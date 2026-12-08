@@ -168,7 +168,7 @@ export function BatchPage({ status, tags }: Props) {
 
   const startScan = async () => {
     scanStartedRef.current = Date.now();
-    const started = await window.uhf.scan(true, "", true);
+    const started = await window.uhf.scan(true, false, true);
     if (started.error) {
       setError(started.error);
       runningRef.current = false;

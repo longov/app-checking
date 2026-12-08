@@ -87,11 +87,11 @@ public class UHFReadTagFragment extends KeyDwonFragment implements CheckInProces
     private CheckBox cbTidUser;
     private static final String PREFS = "scan_prefs";
     private static final String PREF_TID_USER = "read_tid";
-    /** Bật thì mỗi lần quét đọc thêm vùng Reserved (kill + access password) bằng mật khẩu nhập ở etScanPwd. */
-    private CheckBox cbReserved;
-    private EditText etScanPwd;
-    private static final String PREF_RESERVED = "read_reserved";
-    private static final String PREF_SCAN_PWD = "scan_pwd";
+    /**
+     * Mỗi lần quét luôn đọc kèm vùng Reserved (kill + access password) bằng UHF_TAG_PASSWORD gắn lúc build,
+     * không có thì TagConstants.DEFAULT_TAG_PASSWORD. Máy tính gửi mật khẩu khác thì dùng mật khẩu đó, null là quay về mặc định.
+     */
+    private String remotePwd;
     /** Module giữ chế độ đã đặt, nên khi bỏ "Kèm Reserved" phải trả về chế độ thường một lần. */
     private boolean reservedModeOn;
     private final CheckInProcessor checkIn = new CheckInProcessor(this);
@@ -172,17 +172,6 @@ public class UHFReadTagFragment extends KeyDwonFragment implements CheckInProces
             public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
                 mContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                         .putBoolean(PREF_TID_USER, isChecked).apply();
-            }
-        });
-        cbReserved = (CheckBox) getView().findViewById(R.id.cbReserved);
-        etScanPwd = (EditText) getView().findViewById(R.id.etScanPwd);
-        cbReserved.setChecked(mContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(PREF_RESERVED, false));
-        etScanPwd.setText(mContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(PREF_SCAN_PWD, ""));
-        cbReserved.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
-                mContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
-                        .putBoolean(PREF_RESERVED, isChecked).apply();
             }
         });
         //clearData();
@@ -452,13 +441,10 @@ public class UHFReadTagFragment extends KeyDwonFragment implements CheckInProces
      * @return false nếu không nên quét (mật khẩu Reserved sai định dạng)
      */
     private boolean applyReadMode() {
-        if (cbReserved.isChecked()) {
-            String pwd = etScanPwd.getText().toString().trim().toUpperCase(java.util.Locale.US);
-            if (!pwd.matches("[0-9A-F]{8}")) {
-                etScanPwd.setError(getString(R.string.scan_reserved_pwd_invalid));
-                return false;
-            }
-            mContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(PREF_SCAN_PWD, pwd).apply();
+        String pwd = (remotePwd != null ? remotePwd : com.example.uhf.TagConstants.tagPassword())
+                .trim().toUpperCase(java.util.Locale.US);
+        // Mật khẩu máy tính gửi sai định dạng thì quét thường, không đọc Reserved.
+        if (pwd.matches("[0-9A-F]{8}")) {
             // Reserved 4 word: kill (word 0-1) + access (word 2-3). Thẻ có mật khẩu khác thì phần Reserved trống.
             InventoryModeEntity mode = new InventoryModeEntity.Builder()
                     .setMode(InventoryModeEntity.MODE_EPC_TID_RESERVED)
@@ -498,8 +484,6 @@ public class UHFReadTagFragment extends KeyDwonFragment implements CheckInProces
         cbEPC_Tam.setEnabled(enabled);
         cbCheckIn.setEnabled(enabled);
         cbTidUser.setEnabled(enabled);
-        cbReserved.setEnabled(enabled);
-        etScanPwd.setEnabled(enabled);
     }
 
     /**
@@ -524,13 +508,9 @@ public class UHFReadTagFragment extends KeyDwonFragment implements CheckInProces
      *
      * @return true nếu đang quét
      */
-    /** Máy tính chọn đọc Reserved trước khi quét: null là tắt, còn lại là access password 8 hex. */
+    /** Máy tính gửi access password 8 hex để đọc Reserved; null là dùng mật khẩu build (UHF_TAG_PASSWORD). */
     public void setReservedFromRemote(String pwd) {
-        if (pwd != null) {
-            etScanPwd.setText(pwd);
-            etScanPwd.setError(null);
-        }
-        cbReserved.setChecked(pwd != null);
+        remotePwd = pwd;
     }
 
     /** Bật/tắt chế độ EPC + TID như tick ô trên màn hình (lưu lại qua listener của ô). */

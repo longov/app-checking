@@ -1,7 +1,25 @@
 apply plugin: 'com.android.application'
 
+// Mật khẩu Kill/Access (8 hex) đọc kèm Reserved khi quét: biến môi trường UHF_TAG_PASSWORD,
+// không có thì lấy UHF_TAG_PASSWORD trong local.properties (không commit).
+def tagPassword = {
+    def value = System.getenv('UHF_TAG_PASSWORD')
+    if (!value) {
+        def props = new Properties()
+        def file = rootProject.file('local.properties')
+        if (file.exists()) file.withInputStream { props.load(it) }
+        value = props.getProperty('UHF_TAG_PASSWORD')
+    }
+    value = (value ?: '').trim().toUpperCase()
+    return value ==~ /[0-9A-F]{8}/ ? value : ''
+}()
+
 android {
     compileSdkVersion 34
+
+    buildFeatures {
+        buildConfig true
+    }
 
     defaultConfig {
         applicationId "com.example.uhf"
@@ -10,6 +28,7 @@ android {
         versionCode 2
         versionName "1.3.7"
         multiDexEnabled true
+        buildConfigField 'String', 'TAG_PASSWORD', "\"${tagPassword}\""
     }
 
     signingConfigs {

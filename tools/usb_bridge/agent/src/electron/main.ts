@@ -1,7 +1,10 @@
 import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import fs from "node:fs";
+import { DEFAULT_TAG_PASSWORD } from "./constants.js";
+import { getShow, listShows } from "./shows.js";
 import { ConceryCheckin, conceryGet, loadConcery, parseQuery } from "./concery.js";
 import path from "node:path";
+import { parseEnv } from "node:util";
 import { fileURLToPath } from "node:url";
 import type { CheckInMode, ConnectionState, ReaderSettings, ReservedResultMessage } from "@shared/contract.js";
 import { Agent, defaultId, defaultName, releaseNative } from "../agent.js";
@@ -13,6 +16,20 @@ const MODES: CheckInMode[] = ["off", "toggle", "checkin", "checkout"];
 /** Có khi app được đóng gói kèm build-config.json: server và token cố định. */
 const fixed = loadFixed(APP_DIR);
 const concery = loadConcery(APP_DIR);
+// .env cạnh package.json (đóng gói kèm app) bổ sung biến môi trường; biến đã đặt sẵn thì giữ nguyên.
+// Đọc bằng fs vì process.loadEnvFile không đọc được file nằm trong app.asar.
+try {
+  for (const [key, value] of Object.entries(parseEnv(fs.readFileSync(path.join(APP_DIR, ".env"), "utf8")))) {
+    process.env[key] ??= value;
+  }
+} catch {
+  // Không có .env thì chỉ dùng biến môi trường sẵn có.
+}
+/**
+ * Mật khẩu Kill/Access (8 hex) chỉ nằm ở main process: UHF_TAG_PASSWORD từ env hoặc .env,
+ * không có hoặc sai định dạng thì dùng DEFAULT_TAG_PASSWORD trong constants.ts.
+ */
+const TAG_PASSWORD = ((value) => (/^[0-9A-F]{8}$/.test(value) ? value : DEFAULT_TAG_PASSWORD))(process.env.UHF_TAG_PASSWORD?.trim().toUpperCase() ?? "");
 /** Gửi lượt quét lên Concery để check-in/checkout, null nếu không có concery.json. */
 const conceryCheckin = concery ? new ConceryCheckin(concery, (entry) => send("concery-scan", entry)) : null;
 const LOG_LIMIT = 300;
@@ -269,10 +286,11 @@ ipcMain.handle("agent:mode", (_event, mode: unknown) => {
   const value = MODES.find((item) => item === mode);
   if (value) agent?.setMode(value);
 });
-ipcMain.handle("agent:scan", (_event, on: unknown, password: unknown, needTid: unknown) => {
+ipcMain.handle("agent:scan", (_event, on: unknown, withPassword: unknown, needTid: unknown) => {
   if (!agent) return { error: "Agent chưa chạy." };
-  return { error: agent.scan(on === true, typeof password === "string" ? password : "", needTid === true) };
+  return { error: agent.scan(on === true, withPassword === true ? TAG_PASSWORD : "", needTid === true) };
 });
+ipcMain.handle("agent:has-tag-password", () => TAG_PASSWORD !== "");
 ipcMain.handle("agent:clear", () => {
   logs.length = 0;
   tags.clear();
@@ -373,8 +391,13 @@ ipcMain.handle("reserved:run", async (_event, input: unknown) => {
   }
 });
 ipcMain.handle("concery:available", () => concery !== null);
-ipcMain.handle("concery:checkin", (_event, input: unknown) => conceryCheckin?.configure(input));
+ipcMain.handle("concery:checkin", (_event, input: unknown) => {
+  const value = (input ?? {}) as Record<string, unknown>;
+  conceryCheckin?.configure({ ...value, password: value.verify === true ? TAG_PASSWORD : "" });
+});
 ipcMain.handle("concery:scans", () => conceryCheckin?.entries ?? []);
+ipcMain.handle("shows:list", (_event, cursor: unknown) => listShows(cursor));
+ipcMain.handle("shows:get", (_event, id: unknown) => getShow(id));
 ipcMain.handle("concery:get", (_event, input: unknown) => {
   if (!concery) return { data: null, error: "Chưa cấu hình Concery (concery.json)." };
   const query = parseQuery(input);

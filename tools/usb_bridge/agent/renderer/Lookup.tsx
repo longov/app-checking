@@ -18,12 +18,14 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import EventIcon from "@mui/icons-material/Event";
 import HowToRegIcon from "@mui/icons-material/HowToReg";
 import LoginIcon from "@mui/icons-material/Login";
 import LogoutIcon from "@mui/icons-material/Logout";
 import StopIcon from "@mui/icons-material/Stop";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import type { CardStatus, ConceryCard, ConceryCheckin, ConceryQuery, ConceryMode, ConceryUser, ConceryUserDetail, ScanEntry, ScanResultCode, TagRow } from "./bridge.js";
+import { PickedEventCard, ShowPicker, type PickedEvent } from "./ShowPicker.js";
 import { chipName } from "./tagChip.js";
 import { mono } from "./theme.js";
 import { Badge, PageHeader, Panel, TONE_VARS, type Tone } from "./ui.js";
@@ -399,11 +401,14 @@ function CardsPanel({ reload }: { reload: number }) {
   );
 }
 
-const LIMITS = [50, 100, 200, 500];
+const LIMITS = [20, 50, 100];
 
 function CheckinsPanel({ reload }: { reload: number }) {
   const [limit, setLimit] = useState(50);
-  const load = useConcery<ConceryCheckin[]>({ kind: "checkins", limit }, reload);
+  // Nhật ký ra/vào gọi bằng header thiết bị: dùng device_id và eventId đã nhập ở khối Check-in trong tab Quét.
+  const deviceId = localStorage.getItem(DEVICE_KEY) || "cong-1";
+  const eventId = localStorage.getItem(EVENT_KEY) || undefined;
+  const load = useConcery<ConceryCheckin[]>({ kind: "checkins", deviceId, eventId, limit }, reload);
   return (
     <Panel
       title="Lịch sử check-in / check-out"
@@ -432,10 +437,11 @@ const RESULT_VIEW: Record<ScanResultCode, { title: string; tone: Tone; hint?: st
   duplicate: { title: "Quét lặp", tone: "neutral", hint: "Không thay đổi trạng thái." },
   already_checked_in: { title: "ĐÃ VÀO", tone: "error", hint: "Người này đã check-in, chưa checkout. Chuyển quầy." },
   not_checked_in: { title: "Chưa check-in", tone: "warn", hint: "Người này chưa check-in nên không checkout được." },
-  revoked: { title: "Thẻ đã báo mất", tone: "error", hint: "Chuyển quầy, đối chiếu CCCD." },
-  unclaimed: { title: "Thẻ chưa liên kết", tone: "warn", hint: "Thẻ chưa gắn với profile nào." },
-  not_issued: { title: "Thẻ không hợp lệ", tone: "error", hint: "Thẻ không có trong hệ thống." },
-  epc_mismatch: { title: "EPC không khớp TID", tone: "error", hint: "Nghi thẻ giả. Chuyển quầy, đối chiếu CCCD." },
+  revoked: { title: "Thẻ đã bị thu hồi", tone: "error", hint: "Chuyển quầy, đối chiếu CCCD." },
+  no_ticket: { title: "Không có vé", tone: "error", hint: "Người giữ thẻ không có vé fast-track cho sự kiện này." },
+  card_type_not_valid: { title: "Loại thẻ không hợp lệ", tone: "error", hint: "Loại thẻ này không được vào sự kiện này." },
+  not_issued: { title: "Thẻ không hợp lệ", tone: "error", hint: "Thẻ chưa đăng ký hoặc chưa được liên kết trong app." },
+  epc_mismatch: { title: "EPC không khớp TID", tone: "error", hint: "Nghi thẻ giả, hoặc đọc chip lỗi: cho quét lại một lần. Vẫn lỗi thì chuyển quầy." },
 };
 
 function resultView(entry: ScanEntry): { title: string; tone: Tone; hint?: string } {
@@ -459,19 +465,30 @@ function resultView(entry: ScanEntry): { title: string; tone: Tone; hint?: strin
   return RESULT_VIEW[entry.result] ?? { title: entry.result, tone: "neutral" as Tone };
 }
 
-const DEVICE_KEY = "conceryDeviceId";
+export const DEVICE_KEY = "conceryDeviceId";
+export const EVENT_KEY = "conceryEventId";
 const MODE_KEY = "conceryMode";
-const VERIFY_KEY = "conceryVerifyPassword";
+/** Thông tin sự kiện/phiên đã chọn (JSON PickedEvent) để hiện lại khi mở app. */
+const EVENT_META_KEY = "conceryEventMeta";
+
+function savedEvent(): PickedEvent | null {
+  try {
+    const value = JSON.parse(localStorage.getItem(EVENT_META_KEY) ?? "null") as PickedEvent | null;
+    return value && typeof value.sessionId === "string" ? value : null;
+  } catch {
+    return null;
+  }
+}
 const ENTRY_LIMIT = 100;
 
 interface CheckinOptions {
   scanning: boolean;
   /** App UHF đang mở và chưa quét. */
   canStart: boolean;
-  /** Mật khẩu ở ô Kill/Access, dùng để đọc và đối chiếu Reserved. */
-  password: string;
-  /** Bắt đầu quét lặp có TID (verify: đọc kèm Reserved bằng password), trả thông báo lỗi hoặc null. */
-  onStart: (verify: boolean) => Promise<string | null>;
+  /** Có UHF_TAG_PASSWORD để đọc và đối chiếu Reserved. */
+  hasPassword: boolean;
+  /** Bắt đầu quét lặp có TID, đọc kèm Reserved bằng mật khẩu để đối chiếu; trả thông báo lỗi hoặc null. */
+  onStart: () => Promise<string | null>;
   onStop: () => Promise<void>;
 }
 
@@ -481,25 +498,26 @@ export type ConceryCheckinState = ReturnType<typeof useConceryCheckin>;
  * Check-in/checkout tự động: nút Bắt đầu vừa bật gửi lượt quét lên Concery vừa cho máy quét lặp (có TID).
  * Chế độ Check-in/Check-out gửi làm action, đổi được cả khi đang chạy. Máy dừng quét (nút Dừng ở đâu cũng vậy) thì tắt gửi.
  */
-export function useConceryCheckin({ scanning, canStart, password, onStart, onStop }: CheckinOptions) {
+export function useConceryCheckin({ scanning, canStart, hasPassword, onStart, onStop }: CheckinOptions) {
   const [available, setAvailable] = useState(false);
   const [deviceId, setDeviceId] = useState(() => localStorage.getItem(DEVICE_KEY) ?? "cong-1");
+  const [eventId, setEventId] = useState(() => localStorage.getItem(EVENT_KEY) ?? "");
+  const [picked, setPickedState] = useState<PickedEvent | null>(savedEvent);
+  /** Chọn phiên từ màn hình sự kiện: id phiên là eventId. */
+  const pickEvent = (event: PickedEvent) => {
+    localStorage.setItem(EVENT_META_KEY, JSON.stringify(event));
+    setPickedState(event);
+    setEventId(event.sessionId);
+  };
   const [auto, setAuto] = useState(false);
   const [mode, setModeState] = useState<ConceryMode>(() => (localStorage.getItem(MODE_KEY) === "out" ? "out" : "in"));
   const setMode = (next: ConceryMode) => {
     localStorage.setItem(MODE_KEY, next);
     setModeState(next);
   };
-  const [verify, setVerifyState] = useState(() => localStorage.getItem(VERIFY_KEY) === "1");
-  const setVerify = (next: boolean) => {
-    localStorage.setItem(VERIFY_KEY, next ? "1" : "0");
-    setVerifyState(next);
-  };
   const [error, setError] = useState<string | null>(null);
   const [entries, setEntries] = useState<ScanEntry[]>([]);
   const wasScanning = useRef(scanning);
-  // Mật khẩu chốt lúc bấm Bắt đầu: máy đã đọc Reserved bằng mật khẩu đó, sửa ô giữa chừng không có tác dụng.
-  const [activePassword, setActivePassword] = useState("");
 
   useEffect(() => {
     void window.uhf.conceryAvailable().then(setAvailable);
@@ -510,8 +528,10 @@ export function useConceryCheckin({ scanning, canStart, password, onStart, onSto
 
   useEffect(() => {
     localStorage.setItem(DEVICE_KEY, deviceId);
-    void window.uhf.setConceryCheckin({ enabled: auto, deviceId, mode, password: activePassword });
-  }, [auto, deviceId, mode, activePassword]);
+    localStorage.setItem(EVENT_KEY, eventId);
+    // Luôn đối chiếu access password trong Reserved với UHF_TAG_PASSWORD: thẻ không khớp không gửi check-in.
+    void window.uhf.setConceryCheckin({ enabled: auto, deviceId, eventId, mode, verify: true });
+  }, [auto, deviceId, eventId, mode]);
 
   // Máy vừa dừng quét thì tắt check-in tự động.
   useEffect(() => {
@@ -521,15 +541,21 @@ export function useConceryCheckin({ scanning, canStart, password, onStart, onSto
 
   const start = async () => {
     setError(null);
-    if (verify && !/^[0-9A-Fa-f]{8}$/.test(password)) {
-      setError("Bật đối chiếu mật khẩu thì ô Mật khẩu Kill/Access (trên cùng) phải đủ 8 ký tự hex.");
+    if (!/^[A-Za-z0-9_-]{1,64}$/.test(deviceId.trim())) {
+      setError("device_id phải 1–64 ký tự, chỉ gồm chữ, số, _ và -.");
       return;
     }
-    const pwd = verify ? password.toUpperCase() : "";
-    setActivePassword(pwd);
-    await window.uhf.setConceryCheckin({ enabled: true, deviceId, mode, password: pwd });
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(eventId.trim())) {
+      setError("Chọn sự kiện và phiên mà cổng đang phục vụ.");
+      return;
+    }
+    if (!hasPassword) {
+      setError("Chưa có mật khẩu Kill/Access để đối chiếu thẻ (UHF_TAG_PASSWORD).");
+      return;
+    }
+    await window.uhf.setConceryCheckin({ enabled: true, deviceId, eventId, mode, verify: true });
     setAuto(true);
-    const failure = await onStart(verify);
+    const failure = await onStart();
     if (failure) {
       setAuto(false);
       setError(failure);
@@ -541,7 +567,7 @@ export function useConceryCheckin({ scanning, canStart, password, onStart, onSto
     await onStop();
   };
 
-  return { available, deviceId, setDeviceId, auto, mode, setMode, verify, setVerify, activePassword, canStart, error, setError, entries, start, stop };
+  return { available, deviceId, setDeviceId, eventId, setEventId, picked: picked?.sessionId === eventId ? picked : null, pickEvent, auto, mode, setMode, canStart, error, setError, entries, start, stop };
 }
 
 const MODE_LABEL: Record<ConceryMode, string> = {
@@ -624,8 +650,8 @@ export function CheckinStatusBanner({ state, owners }: { state: ConceryCheckinSt
             <InfoBlock label="Người dùng">
               {fresh.user ? (
                 <>
-                  <Typography sx={{ fontSize: 20, fontWeight: 700, color: "var(--hui-text)", lineHeight: 1.3 }}>{fresh.user.name}</Typography>
-                  {(fresh.user.seat_zone !== undefined || fresh.user.ticket_code) && (
+                  <Typography sx={{ fontSize: 20, fontWeight: 700, color: "var(--hui-text)", lineHeight: 1.3 }}>{fresh.user.name ?? "—"}</Typography>
+                  {(fresh.user.seatZone || fresh.user.ticketCode) && (
                     <Stack direction="row" spacing={1} sx={{ alignItems: "center", my: 0.5, flexWrap: "wrap" }}>
                       <Box
                         sx={{
@@ -634,15 +660,15 @@ export function CheckinStatusBanner({ state, owners }: { state: ConceryCheckinSt
                           borderRadius: "8px",
                           fontSize: 18,
                           fontWeight: 800,
-                          color: fresh.user.seat_zone ? "#fff" : "var(--hui-muted)",
-                          bgcolor: fresh.user.seat_zone ? "var(--hui-accent)" : "transparent",
-                          border: fresh.user.seat_zone ? "none" : "1px dashed var(--hui-border)",
+                          color: fresh.user.seatZone ? "#fff" : "var(--hui-muted)",
+                          bgcolor: fresh.user.seatZone ? "var(--hui-accent)" : "transparent",
+                          border: fresh.user.seatZone ? "none" : "1px dashed var(--hui-border)",
                         }}
                       >
-                        {fresh.user.seat_zone ? `Khu ${fresh.user.seat_zone}` : "Chưa chọn khu"}
+                        {fresh.user.seatZone ? `Khu ${fresh.user.seatZone}` : "Không có khu"}
                       </Box>
-                      {fresh.user.ticket_code && (
-                        <Typography sx={{ ...mono, fontSize: 15, fontWeight: 600, color: "var(--hui-text)" }}>{fresh.user.ticket_code}</Typography>
+                      {fresh.user.ticketCode && (
+                        <Typography sx={{ ...mono, fontSize: 15, fontWeight: 600, color: "var(--hui-text)" }}>{fresh.user.ticketCode}</Typography>
                       )}
                     </Stack>
                   )}
@@ -753,19 +779,13 @@ function InfoLine({ children, muted, mono: isMono, strong }: { children: ReactNo
 /** Cài đặt device_id và danh sách các lượt đã gửi. */
 export function ConceryCheckinPanel({ state, hasTid }: { state: ConceryCheckinState; hasTid: boolean }) {
   if (!state.available) return null;
-  const { auto, deviceId, setDeviceId, verify, setVerify, error, setError, entries } = state;
+  const { auto, deviceId, setDeviceId, eventId, picked, pickEvent, error, setError, entries } = state;
+  const [picking, setPicking] = useState(false);
   return (
     <Panel
       title="Check-in Concery"
       actions={
         <Stack direction="row" spacing={2} sx={{ alignItems: "center" }}>
-          <Tooltip title="Đọc kèm vùng Reserved bằng mật khẩu ở ô Mật khẩu Kill/Access trên cùng. Thẻ không khớp bị báo sai mật khẩu và không gửi check-in.">
-            <FormControlLabel
-              control={<Switch checked={verify} disabled={auto} onChange={(event) => setVerify(event.target.checked)} />}
-              label="Đối chiếu mật khẩu Reserved"
-              sx={{ mr: 0 }}
-            />
-          </Tooltip>
           <TextField
             size="small"
             label="device_id"
@@ -774,10 +794,25 @@ export function ConceryCheckinPanel({ state, hasTid }: { state: ConceryCheckinSt
             onChange={(event) => setDeviceId(event.target.value.slice(0, 64))}
             sx={{ width: 160 }}
           />
+          <TextField
+            size="small"
+            label="eventId"
+            placeholder="Bấm để chọn sự kiện"
+            value={eventId}
+            disabled={auto}
+            onClick={() => !auto && setPicking(true)}
+            slotProps={{
+              htmlInput: { readOnly: true, style: { cursor: "pointer" } },
+              input: { endAdornment: <EventIcon fontSize="small" sx={{ color: "var(--hui-muted)", cursor: "pointer" }} /> },
+            }}
+            sx={{ width: 390, "& *": { cursor: auto ? undefined : "pointer" } }}
+          />
         </Stack>
       }
     >
       <Stack spacing={1.5}>
+        <ShowPicker open={picking} currentId={eventId} onClose={() => setPicking(false)} onPick={pickEvent} />
+        {picked && <PickedEventCard event={picked} />}
         {error && (
           <Alert severity="error" onClose={() => setError(null)}>
             {error}
@@ -786,11 +821,6 @@ export function ConceryCheckinPanel({ state, hasTid }: { state: ConceryCheckinSt
         {auto && !hasTid && (
           <Alert severity="warning">Thẻ quét được chưa có TID. Bật chế độ EPC + TID trong cài đặt đầu đọc thì mới check-in được.</Alert>
         )}
-        <Typography sx={{ fontSize: 13, color: "var(--hui-muted)" }}>
-          Mỗi lượt quét gửi kèm action theo chế độ đang chọn (Check-in hoặc Check-out), server kiểm tra: không check-in 2 lần liên tiếp,
-          checkout khi chưa check-in thì báo. Thẻ còn nằm lại quá 10 giây sau một lượt bị cảnh báo và không gửi lại; thẻ rời vùng quét
-          hơn 5 giây mới tính là lượt mới. Nút Quét ở trên chỉ đọc thẻ, không gửi lên Concery.
-        </Typography>
         {entries.length > 0 && (
           <TableContainer sx={{ maxHeight: 260, mx: -1 }}>
             <Table size="small" stickyHeader sx={tableSx}>
@@ -820,7 +850,7 @@ export function ConceryCheckinPanel({ state, hasTid }: { state: ConceryCheckinSt
                       </TableCell>
                       <TableCell>
                         {entry.user
-                          ? [entry.user.name, entry.user.seat_zone && `Khu ${entry.user.seat_zone}`, entry.user.ticket_code, entry.user.phone].filter(Boolean).join(" · ")
+                          ? [entry.user.name, entry.user.seatZone && `Khu ${entry.user.seatZone}`, entry.user.ticketCode, entry.user.phone].filter(Boolean).join(" · ")
                           : "—"}
                       </TableCell>
                       <TableCell sx={monoCell}>{entry.tid}</TableCell>

@@ -76,7 +76,7 @@ export type ConceryQuery =
   | { kind: "users" }
   | { kind: "user"; id: number }
   | { kind: "cards"; status?: CardStatus }
-  | { kind: "checkins"; limit?: number };
+  | { kind: "checkins"; deviceId: string; eventId?: string; limit?: number };
 
 export type ConceryResult<T> = { data: T; error: null } | { data: null; error: string };
 
@@ -89,28 +89,30 @@ export type ScanResultCode =
   | "duplicate"
   | "already_checked_in"
   | "not_checked_in"
+  | "no_ticket"
+  | "card_type_not_valid"
   | "revoked"
-  | "unclaimed"
   | "not_issued"
   | "epc_mismatch";
 
 export interface ScanUser {
-  id: number;
-  name: string;
-  phone: string;
-  email: string;
-  /** Mã vé, dạng CNC-0001. */
-  ticket_code?: string | null;
-  /** Khu ghế VIP, A, B, C; null nếu chưa chọn. */
-  seat_zone?: string | null;
+  id: string;
+  name: string | null;
+  phone: string | null;
+  email: string | null;
+  /** Mã vé fast-track, dạng CNC-0001; null khi kết quả không kèm vé. */
+  ticketCode: string | null;
+  /** Khu vực (không có zone thì là tên loại vé); null khi kết quả không kèm vé. */
+  seatZone: string | null;
 }
 
-/** Một lượt gửi POST /api/device/scan (giống ScanEntry trong src/electron/concery.ts). */
+/** Một lượt gửi POST /api/v1/fast-track-scans (giống ScanEntry trong src/electron/concery.ts). */
 export interface ScanEntry {
   id: number;
   tid: string;
   epc: string;
   deviceId: string;
+  eventId: string;
   mode: ConceryMode;
   sentAt: number;
   /**
@@ -150,6 +152,60 @@ export type ReservedRequest =
   | { op: "epc"; tid: string; password: string; epc: string };
 
 /** Các hàm preload.cjs mở cho giao diện. */
+/** Một phiên của show trong danh sách (phiên gần nhất). id phiên là eventId gửi lên Concery. */
+export interface ShowSessionBrief {
+  id: string;
+  startsAt: string;
+  venueName: string;
+  city: string;
+  saleStatus: string;
+}
+
+export interface ShowSummary {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string | null;
+  posterUrl: string | null;
+  heroUrl: string | null;
+  firstStartsAt: string | null;
+  lastStartsAt: string | null;
+  minPrice: number | null;
+  saleStatus: string;
+  nextSession: ShowSessionBrief | null;
+}
+
+export interface ShowSession extends ShowSessionBrief {
+  name: string;
+  endsAt: string | null;
+  addressLine: string;
+  salesStartAt: string | null;
+  salesEndAt: string | null;
+  status: string;
+  seatMapUrl: string | null;
+}
+
+export interface ShowOrganizer {
+  id: string;
+  name: string;
+  avatarUrl: string | null;
+  description: string;
+  websiteUrl: string | null;
+}
+
+export interface ShowDetail extends Omit<ShowSummary, "nextSession" | "firstStartsAt" | "lastStartsAt" | "minPrice"> {
+  /** Mô tả đã đổi từ HTML sang chữ. */
+  description: string;
+  gallery: string[];
+  tags: string[];
+  organizers: ShowOrganizer[];
+  sessions: ShowSession[];
+  externalLink: string | null;
+  termsLink: string | null;
+}
+
+export type ShowsResult<T> = { data: T; error: null } | { data: null; error: string };
+
 export interface UhfBridge {
   /** locked: server và token gắn cứng lúc đóng gói, token không được gửi sang đây. */
   getSettings(): Promise<{ settings: AppSettings; defaults: Record<Transport, string>; locked: boolean }>;
@@ -164,11 +220,15 @@ export interface UhfBridge {
   /** Gọi API tra cứu Concery qua main process (token không sang giao diện). */
   concery<T>(query: ConceryQuery): Promise<ConceryResult<T>>;
   /** Bật/tắt gửi lượt quét lên Concery để check-in/checkout. */
-  /** password: access password cần khớp trong Reserved, rỗng là không đối chiếu. */
-  setConceryCheckin(options: { enabled: boolean; deviceId: string; mode: ConceryMode; password: string }): Promise<void>;
+  /** verify: đối chiếu access password trong Reserved với UHF_TAG_PASSWORD. */
+  setConceryCheckin(options: { enabled: boolean; deviceId: string; eventId: string; mode: ConceryMode; verify: boolean }): Promise<void>;
   /** Các lượt đã gửi, mới nhất ở đầu. */
   getConceryScans(): Promise<ScanEntry[]>;
   onConceryScan(callback: (entry: ScanEntry) => void): void;
+  /** Danh sách sự kiện từ API vé, theo trang (cursor từ nextCursor trang trước). */
+  listShows(cursor?: string): Promise<ShowsResult<{ total: number; nextCursor: string | null; shows: ShowSummary[] }>>;
+  /** Chi tiết sự kiện kèm mọi phiên. */
+  getShow(id: string): Promise<ShowsResult<ShowDetail>>;
   setMode(mode: CheckInMode): Promise<void>;
   /** Hỏi app cài đặt đầu đọc, kết quả về trong status.settings. */
   readSettings(): Promise<void>;
@@ -176,10 +236,12 @@ export interface UhfBridge {
   applySettings(patch: SettingsPatch): Promise<{ error: string | null }>;
   /**
    * Bật (true) hoặc tắt quét lặp trên máy quét.
-   * @param password access password 8 hex để đọc kèm Kill/Access, rỗng thì không đọc.
+   * @param withPassword đọc kèm Kill/Access bằng UHF_TAG_PASSWORD (main process giữ mật khẩu).
    * @param needTid bắt máy đọc TID, dùng cho check-in Concery.
    */
-  scan(on: boolean, password?: string, needTid?: boolean): Promise<{ error: string | null }>;
+  scan(on: boolean, withPassword?: boolean, needTid?: boolean): Promise<{ error: string | null }>;
+  /** Có đặt UHF_TAG_PASSWORD hợp lệ (8 hex) trong env hoặc .env của app không. */
+  hasTagPassword(): Promise<boolean>;
   /** Xoá log và danh sách thẻ trong app, tắt điểm danh, xoá thẻ và log của máy này trên server. */
   clear(): Promise<void>;
   /** Lưu danh sách thẻ ra file CSV (hộp thoại chọn nơi lưu). path null là đã huỷ. */

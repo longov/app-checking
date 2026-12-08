@@ -2,7 +2,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 /**
- * API tra cứu của Concery (xem ADMIN_API.md ở gốc repo). Token chỉ ở main process, giao diện không thấy.
+ * API của Concery. Tra cứu profile/thẻ: ADMIN_API.md ở gốc repo. Quét ở cổng và nhật ký ra/vào:
+ * docs/fast-track-gate-scan.md. Token chỉ ở main process, giao diện không thấy.
  * Cấu hình nằm trong concery.json cạnh build-config.json, file này không commit.
  */
 export interface ConceryConfig {
@@ -30,11 +31,15 @@ export function loadConcery(appDir: string): ConceryConfig | null {
 
 export type ConceryResult<T = unknown> = { data: T; error: null } | { data: null; error: string };
 
+/** Mã cổng gửi trong X-Device-Id: 1–64 ký tự chữ, số, `_`, `-`. */
+const DEVICE_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 export type ConceryQuery =
   | { kind: "users" }
   | { kind: "user"; id: number }
   | { kind: "cards"; status?: (typeof CARD_STATUSES)[number] }
-  | { kind: "checkins"; limit?: number };
+  | { kind: "checkins"; deviceId: string; eventId?: string; limit?: number };
 
 /** Kiểm tra truy vấn từ giao diện, chỉ cho các API trong ADMIN_API.md. */
 export function parseQuery(input: unknown): ConceryQuery | null {
@@ -51,9 +56,14 @@ export function parseQuery(input: unknown): ConceryQuery | null {
       return status ? { kind: "cards", status } : null;
     }
     case "checkins": {
-      if (value.limit === undefined) return { kind: "checkins" };
+      const deviceId = typeof value.deviceId === "string" ? value.deviceId.trim() : "";
+      if (!DEVICE_ID.test(deviceId)) return null;
+      const eventId = typeof value.eventId === "string" ? value.eventId.trim() : "";
+      if (eventId && !UUID.test(eventId)) return null;
+      const query: ConceryQuery = { kind: "checkins", deviceId, ...(eventId ? { eventId } : {}) };
+      if (value.limit === undefined) return query;
       const limit = Number(value.limit);
-      return Number.isInteger(limit) && limit >= 1 && limit <= 500 ? { kind: "checkins", limit } : null;
+      return Number.isInteger(limit) && limit >= 1 && limit <= 100 ? { ...query, limit } : null;
     }
     default:
       return null;
@@ -74,23 +84,50 @@ export async function conceryGet(config: ConceryConfig, query: ConceryQuery): Pr
     case "cards":
       [pathname, headers] = [`/api/app/cards${query.status ? `?status=${query.status}` : ""}`, app];
       break;
-    case "checkins":
-      [pathname, headers] = [`/api/device/checkins?limit=${query.limit ?? 50}`, { "X-Device-Token": config.deviceToken }];
+    case "checkins": {
+      const params = new URLSearchParams({ offset: "0", limit: String(query.limit ?? 20) });
+      if (query.eventId) params.set("eventId", query.eventId);
+      [pathname, headers] = [`/api/v1/fast-track-checkins?${params}`, deviceHeaders(config, query.deviceId)];
       break;
+    }
   }
   try {
     const response = await fetch(config.baseUrl + pathname, { headers, signal: AbortSignal.timeout(TIMEOUT_MS) });
     if (response.status === 401 || response.status === 403) return { data: null, error: "Token Concery không đúng." };
     if (response.status === 404) return { data: null, error: "Không tìm thấy." };
     if (!response.ok) return { data: null, error: `Concery trả lỗi ${response.status}.` };
-    return { data: await response.json(), error: null };
+    const body = await response.json();
+    if (query.kind === "checkins") return { data: toCheckins(body), error: null };
+    return { data: body, error: null };
   } catch (error) {
     const timeout = error instanceof Error && error.name === "TimeoutError";
     return { data: null, error: timeout ? "Concery không phản hồi." : "Không kết nối được Concery." };
   }
 }
 
-// ---------- Check-in / checkout (SCANNER_DEMO.md) ----------
+function deviceHeaders(config: ConceryConfig, deviceId: string): Record<string, string> {
+  return { "X-Device-Token": config.deviceToken, "X-Device-Id": deviceId };
+}
+
+/**
+ * GET /api/v1/fast-track-checkins trả { data: { results: [...] } } dạng camelCase. Đổi về mảng như bảng
+ * lịch sử của giao diện đang dùng (device_id, user_id).
+ */
+function toCheckins(body: unknown) {
+  const results = (body as { data?: { results?: unknown } } | null)?.data?.results;
+  if (!Array.isArray(results)) return [];
+  return results.map((row: Record<string, unknown>) => ({
+    id: row.id,
+    direction: row.direction,
+    device_id: row.deviceId,
+    at: row.at,
+    user_id: row.userId,
+    name: row.name ?? "",
+    tid: row.tid,
+  }));
+}
+
+// ---------- Check-in / checkout (docs/fast-track-gate-scan.md) ----------
 
 export type ScanResultCode =
   | "checked_in"
@@ -98,8 +135,9 @@ export type ScanResultCode =
   | "duplicate"
   | "already_checked_in"
   | "not_checked_in"
+  | "no_ticket"
+  | "card_type_not_valid"
   | "revoked"
-  | "unclaimed"
   | "not_issued"
   | "epc_mismatch";
 /**
@@ -114,14 +152,15 @@ export type ConceryMode = "in" | "out";
 const ACTION: Record<ConceryMode, "checkin" | "checkout"> = { in: "checkin", out: "checkout" };
 
 export interface ScanUser {
-  id: number;
-  name: string;
-  phone: string;
-  email: string;
-  /** Mã vé, dạng CNC-0001. */
-  ticket_code?: string | null;
-  /** Khu ghế VIP, A, B, C; null nếu profile chưa chọn khu. */
-  seat_zone?: string | null;
+  id: string;
+  name: string | null;
+  /** Số điện thoại đã KYC (E.164), null nếu chưa KYC. */
+  phone: string | null;
+  email: string | null;
+  /** Mã vé fast-track, dạng CNC-0001; null khi kết quả không kèm vé. */
+  ticketCode: string | null;
+  /** Khu vực, không có zone thì là tên loại vé; null khi kết quả không kèm vé. */
+  seatZone: string | null;
 }
 
 /** Một lượt gửi lên Concery, giao diện hiện theo result. error khác null khi không gọi được API. */
@@ -130,6 +169,7 @@ export interface ScanEntry {
   tid: string;
   epc: string;
   deviceId: string;
+  eventId: string;
   mode: ConceryMode;
   /** Giờ máy tính gửi (ms). */
   sentAt: number;
@@ -152,8 +192,10 @@ export interface ScanEntry {
  */
 const VERIFY_MS = 2_000;
 
-/** Cùng thẻ, cùng hành động trong 10 giây server trả duplicate, nên không gửi lại sớm hơn. Quá 10 giây mà thẻ vẫn còn thì cảnh báo. */
-const RESEND_MS = 10_000;
+/** Cùng thẻ, cùng sự kiện, cùng hành động trong 5 giây server trả duplicate, nên không gửi lại sớm hơn. */
+const RESEND_MS = 5_000;
+/** Thẻ vẫn nằm trong vùng quét quá khoảng này sau lượt gửi thì cảnh báo một lần. */
+const STILL_PRESENT_MS = 10_000;
 /**
  * Không thấy thẻ quá khoảng này thì coi như thẻ đã rời vùng quét. Đo trên C5 ở 10 dBm: thẻ nằm yên
  * vẫn có lúc 3,3 giây không đọc được, nên 2 giây là quá ngắn.
@@ -165,6 +207,8 @@ const ENTRY_LIMIT = 100;
 export class ConceryCheckin {
   enabled = false;
   deviceId = "";
+  /** Session id (UUID) của sự kiện cổng đang phục vụ, gửi làm eventId. */
+  eventId = "";
   mode: ConceryMode = "in";
   /** Access password 8 hex phải khớp trong vùng Reserved của thẻ, rỗng là không đối chiếu. */
   password = "";
@@ -187,6 +231,7 @@ export class ConceryCheckin {
     const value = (input ?? {}) as Record<string, unknown>;
     this.enabled = value.enabled === true;
     this.deviceId = typeof value.deviceId === "string" ? value.deviceId.trim().slice(0, 64) : "";
+    this.eventId = typeof value.eventId === "string" ? value.eventId.trim().toLowerCase() : "";
     this.mode = value.mode === "out" ? "out" : "in";
     const password = typeof value.password === "string" ? value.password.trim().toUpperCase() : "";
     this.password = /^[0-9A-F]{8}$/.test(password) ? password : "";
@@ -219,7 +264,7 @@ export class ConceryCheckin {
       last.seen = now;
       if (stillThere) {
         // Thẻ chưa rời vùng quét: không gửi lại (check-in lại sẽ bị từ chối), quá 10 giây thì cảnh báo một lần.
-        if (!last.warned && now - last.at >= RESEND_MS) {
+        if (!last.warned && now - last.at >= STILL_PRESENT_MS) {
           last.warned = true;
           this.push({ ...this.blank(tid, epc, mode, now), result: "still_present", user: last.user, presentMs: now - last.at });
         }
@@ -257,32 +302,41 @@ export class ConceryCheckin {
 
   private async send(tid: string, epc: string, mode: ConceryMode, sentAt: number, passwordOk: boolean | null) {
     const key = `${tid}|${epc}|${mode}`;
-    const body: Record<string, string> = { tid, epc, action: ACTION[mode] };
-    if (this.deviceId) body.device_id = this.deviceId;
     const entry = { ...this.blank(tid, epc, mode, sentAt), passwordOk };
+    if (!DEVICE_ID.test(this.deviceId)) entry.error = "device_id phải 1–64 ký tự, chỉ gồm chữ, số, _ và -.";
+    else if (!UUID.test(this.eventId)) entry.error = "Chưa nhập eventId (UUID của sự kiện).";
+    if (entry.error) {
+      // Lỗi cấu hình: giữ lastSent để thẻ nằm lì không báo lỗi lại ở mỗi lần đọc.
+      this.push(entry);
+      return;
+    }
+    const body = { tid, epc, action: ACTION[mode], eventId: this.eventId };
     try {
-      const response = await fetch(`${this.config.baseUrl}/api/device/scan`, {
+      const response = await fetch(`${this.config.baseUrl}/api/v1/fast-track-scans`, {
         method: "POST",
-        headers: { "X-Device-Token": this.config.deviceToken, "Content-Type": "application/json" },
+        headers: { ...deviceHeaders(this.config, this.deviceId), "Content-Type": "application/json" },
         body: JSON.stringify(body),
         signal: AbortSignal.timeout(TIMEOUT_MS),
       });
-      if (response.status === 401 || response.status === 403) entry.error = "Token Concery không đúng.";
+      if (response.status === 401 || response.status === 403) entry.error = "Token hoặc device_id không đúng.";
+      else if (response.status === 503) entry.error = "Hệ thống vé tạm thời không phản hồi, quét lại.";
       else if (!response.ok) entry.error = `Concery trả lỗi ${response.status}.`;
       else {
-        const data = (await response.json()) as { result?: unknown; user?: unknown; at?: unknown; checked_in_at?: unknown };
-        entry.result = typeof data.result === "string" ? (data.result as ScanResultCode) : null;
-        entry.user = data.user && typeof data.user === "object" ? (data.user as ScanUser) : null;
-        entry.at = typeof data.at === "string" ? data.at : null;
-        entry.checkedInAt = typeof data.checked_in_at === "string" ? data.checked_in_at : null;
+        const { data } = (await response.json()) as {
+          data?: { result?: unknown; user?: unknown; at?: unknown; checkedInAt?: unknown } | null;
+        };
+        entry.result = typeof data?.result === "string" ? (data.result as ScanResultCode) : null;
+        entry.user = data?.user && typeof data.user === "object" ? (data.user as ScanUser) : null;
+        entry.at = typeof data?.at === "string" ? data.at : null;
+        entry.checkedInAt = typeof data?.checkedInAt === "string" ? data.checkedInAt : null;
         if (!entry.result) entry.error = "Concery trả dữ liệu lạ.";
       }
     } catch (error) {
       const timeout = error instanceof Error && error.name === "TimeoutError";
       entry.error = timeout ? "Concery không phản hồi." : "Không kết nối được Concery.";
-      // Lỗi mạng thì cho gửi lại ở lần đọc sau thay vì chờ 10 giây.
-      this.lastSent.delete(key);
     }
+    // Lỗi mạng hoặc 503 thì cho gửi lại ở lần đọc sau thay vì chờ hết khoảng chặn lặp.
+    if (entry.error) this.lastSent.delete(key);
     const last = this.lastSent.get(key);
     if (last && last.at === sentAt) last.user = entry.user;
     this.push(entry);
@@ -294,6 +348,7 @@ export class ConceryCheckin {
       tid,
       epc,
       deviceId: this.deviceId,
+      eventId: this.eventId,
       mode,
       sentAt,
       result: null,

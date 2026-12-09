@@ -206,6 +206,28 @@ export interface ShowDetail extends Omit<ShowSummary, "nextSession" | "firstStar
 
 export type ShowsResult<T> = { data: T; error: null } | { data: null; error: string };
 
+export interface CardType {
+  id: string;
+  name: string;
+  eventIds: string[] | null;
+}
+
+/** Thẻ BE vừa mint: EPC ghi vào chip UHF có TID này, cardId ghi vào chip NFC. */
+export interface MintedCard {
+  tid: string;
+  epc: string;
+  cardId: string;
+  batchId: string | null;
+}
+
+export interface NfcResult {
+  card_id: string;
+  ok: boolean;
+  uid?: string;
+  error?: string;
+  message?: string;
+}
+
 export interface UhfBridge {
   /** locked: server và token gắn cứng lúc đóng gói, token không được gửi sang đây. */
   getSettings(): Promise<{ settings: AppSettings; defaults: Record<Transport, string>; locked: boolean }>;
@@ -225,6 +247,14 @@ export interface UhfBridge {
   /** Các lượt đã gửi, mới nhất ở đầu. */
   getConceryScans(): Promise<ScanEntry[]>;
   onConceryScan(callback: (entry: ScanEntry) => void): void;
+  /** Có JWT admin để mint thẻ không (FAST_TRACK_API_URL + FAST_TRACK_ADMIN_JWT). */
+  mintAvailable(): Promise<boolean>;
+  mintTypes(): Promise<ShowsResult<CardType[]>>;
+  /** Gửi lô TID cho BE, nhận EPC + cardId cho từng TID (giữ thứ tự gửi). */
+  mint(input: { type: string; tids: string[] }): Promise<ShowsResult<{ batchId: string | null; cards: MintedCard[]; recovered: boolean }>>;
+  /** Nhờ app trên máy quét ghi cardId vào chip NFC; chờ người dùng chạm thẻ (tối đa ~60 giây). */
+  nfcWrite(cardId: string): Promise<{ error: string | null; result: NfcResult | null }>;
+  nfcCancel(): Promise<void>;
   /** Danh sách sự kiện từ API vé, theo trang (cursor từ nextCursor trang trước). */
   listShows(cursor?: string): Promise<ShowsResult<{ total: number; nextCursor: string | null; shows: ShowSummary[] }>>;
   /** Chi tiết sự kiện kèm mọi phiên. */

@@ -40,6 +40,8 @@ import type { AppSettings, Status, TagRow, Transport } from "./bridge.js";
 import { ReaderSettingsPanel } from "./ReaderSettingsPanel.js";
 import { PasswordPage } from "./PasswordPage.js";
 import { BatchPage } from "./BatchPage.js";
+import { MintPage } from "./MintPage.js";
+import NfcIcon from "@mui/icons-material/Nfc";
 import PlaylistAddCheckIcon from "@mui/icons-material/PlaylistAddCheck";
 import { Badge, PageHeader, Panel, Stat } from "./ui.js";
 import { CheckinStatusBanner, ConceryCheckinPanel, LookupPage, OwnerCell, useCardOwners, useConceryCheckin } from "./Lookup.js";
@@ -50,7 +52,7 @@ const LOG_LIMIT = 300;
 const STICK_TO_BOTTOM_PX = 24;
 const TAB_KEY = "uhf-agent.tab";
 
-type Tab = "scan" | "read" | "lookup" | "password" | "batch";
+type Tab = "scan" | "read" | "lookup" | "password" | "batch" | "mint";
 
 const HINTS: Record<Transport, string> = {
   usb: "Cắm cáp USB từ máy quét vào máy tính này. Lần đầu có thể phải chấp nhận hộp thoại trên máy quét.",
@@ -150,7 +152,7 @@ function Log({ lines }: { lines: string[] }) {
 function readTab(): Tab {
   try {
     const saved = localStorage.getItem(TAB_KEY);
-    return saved === "read" || saved === "lookup" || saved === "password" || saved === "batch" ? saved : "scan";
+    return saved === "read" || saved === "lookup" || saved === "password" || saved === "batch" || saved === "mint" ? saved : "scan";
   } catch {
     return "scan";
   }
@@ -242,6 +244,9 @@ export function App() {
         <RailButton label="Ghi hàng loạt theo file" selected={tab === "batch"} onClick={() => go("batch")}>
           <PlaylistAddCheckIcon />
         </RailButton>
+        <RailButton label="Mint thẻ: UHF + NFC" selected={tab === "mint"} onClick={() => go("mint")}>
+          <NfcIcon />
+        </RailButton>
         <Box sx={{ flex: 1 }} />
         {connected && (
           <RailButton label="Mở trang quản lý" onClick={() => void window.uhf.openDashboard()}>
@@ -274,6 +279,9 @@ export function App() {
           {/* Luôn giữ tab Ghi hàng loạt để đổi tab không làm dừng giữa chừng. */}
           <Box sx={{ display: tab === "batch" ? "block" : "none" }}>
             <BatchPage status={status} tags={tags} />
+          </Box>
+          <Box sx={{ display: tab === "mint" ? "block" : "none" }}>
+            <MintPage status={status} tags={tags} active={tab === "mint"} />
           </Box>
         </Box>
       </Box>

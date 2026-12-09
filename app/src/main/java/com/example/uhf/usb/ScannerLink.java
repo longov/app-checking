@@ -180,6 +180,35 @@ public abstract class ScannerLink {
         }
     }
 
+    /**
+     * Kết quả ghi cardId vào chip NFC theo lệnh "nfc write CARD_ID".
+     *
+     * @param error cancelled, timeout, tag_lost, write_failed…; null khi ok
+     */
+    public void sendNfcResult(String cardId, boolean ok, String uid, String error, String message) {
+        if (!isConnected()) {
+            return;
+        }
+        try {
+            JSONObject json = new JSONObject();
+            json.put("type", "nfc_result");
+            json.put("card_id", cardId);
+            json.put("ok", ok);
+            if (uid != null) {
+                json.put("uid", uid);
+            }
+            if (error != null) {
+                json.put("error", error);
+            }
+            if (message != null) {
+                json.put("message", message);
+            }
+            sendLine(json.toString());
+        } catch (JSONException e) {
+            Log.e(TAG, "sendNfcResult", e);
+        }
+    }
+
     public void sendSettingsError(String key, String error) {
         if (!isConnected()) {
             return;

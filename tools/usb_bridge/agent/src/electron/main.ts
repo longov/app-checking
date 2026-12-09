@@ -2,11 +2,12 @@ import { app, BrowserWindow, dialog, ipcMain, shell } from "electron";
 import fs from "node:fs";
 import { DEFAULT_TAG_PASSWORD } from "./constants.js";
 import { getShow, listShows } from "./shows.js";
+import { listCardTypes, loadMintConfig, mintCards } from "./mint.js";
 import { ConceryCheckin, conceryGet, loadConcery, parseQuery } from "./concery.js";
 import path from "node:path";
 import { parseEnv } from "node:util";
 import { fileURLToPath } from "node:url";
-import type { CheckInMode, ConnectionState, ReaderSettings, ReservedResultMessage } from "@shared/contract.js";
+import type { CheckInMode, ConnectionState, NfcResultMessage, ReaderSettings, ReservedResultMessage } from "@shared/contract.js";
 import { Agent, defaultId, defaultName, releaseNative } from "../agent.js";
 import { deviceSocketUrl, loadFixed, loadSettings, parseSettings, saveSettings, type AppSettings } from "./settings.js";
 
@@ -396,6 +397,51 @@ ipcMain.handle("concery:checkin", (_event, input: unknown) => {
   conceryCheckin?.configure({ ...value, password: value.verify === true ? TAG_PASSWORD : "" });
 });
 ipcMain.handle("concery:scans", () => conceryCheckin?.entries ?? []);
+/** Mint thẻ: FAST_TRACK_API_URL + FAST_TRACK_ADMIN_JWT trong .env (hoặc concery.json). */
+const mintConfig = loadMintConfig(APP_DIR);
+ipcMain.handle("mint:available", () => mintConfig !== null);
+ipcMain.handle("mint:types", () => (mintConfig ? listCardTypes(mintConfig) : { data: null, error: "Chưa cấu hình JWT admin." }));
+ipcMain.handle("mint:run", async (_event, input: unknown) => {
+  if (!mintConfig) return { data: null, error: "Chưa cấu hình JWT admin." };
+  const result = await mintCards(mintConfig, input);
+  if (result.data) addLog(`Mint ${result.data.cards.length} thẻ${result.data.recovered ? " (lấy lại thẻ đã mint)" : ""}${result.data.batchId ? `, lô ${result.data.batchId}` : ""}`);
+  else addLog(`Mint lỗi: ${result.error}`);
+  return result;
+});
+
+/** Chờ người dùng cầm thẻ chạm vào NFC của máy quét: app chờ 60 giây, ở đây chờ dư một chút. */
+const NFC_TIMEOUT_MS = 75_000;
+let nfcBusy = false;
+ipcMain.handle("nfc:write", async (_event, cardId: unknown) => {
+  if (!agent) return { error: "Agent chưa chạy.", result: null };
+  if (nfcBusy) return { error: "Đang chờ lượt ghi NFC trước.", result: null };
+  const current = agent;
+  const id = typeof cardId === "string" ? cardId.trim().toLowerCase() : "";
+  const error = current.nfcWrite(id);
+  if (error) return { error, result: null };
+  nfcBusy = true;
+  try {
+    const message = await new Promise<NfcResultMessage | null>((resolve) => {
+      const onResult = (result: NfcResultMessage) => {
+        if (result.card_id.toLowerCase() !== id) return;
+        clearTimeout(timer);
+        current.off("nfcResult", onResult);
+        resolve(result);
+      };
+      const timer = setTimeout(() => {
+        current.off("nfcResult", onResult);
+        resolve(null);
+      }, NFC_TIMEOUT_MS);
+      current.on("nfcResult", onResult);
+    });
+    if (!message) return { error: "Máy quét không trả lời lệnh ghi NFC.", result: null };
+    addLog(`Ghi NFC ${id}: ${message.ok ? `thành công, UID ${message.uid ?? "?"}` : `lỗi ${message.error ?? ""}`}`);
+    return { error: null, result: message };
+  } finally {
+    nfcBusy = false;
+  }
+});
+ipcMain.handle("nfc:cancel", () => agent?.nfcCancel());
 ipcMain.handle("shows:list", (_event, cursor: unknown) => listShows(cursor));
 ipcMain.handle("shows:get", (_event, id: unknown) => getShow(id));
 ipcMain.handle("concery:get", (_event, input: unknown) => {

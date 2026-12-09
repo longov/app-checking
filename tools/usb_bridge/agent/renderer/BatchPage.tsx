@@ -24,8 +24,8 @@ const ZERO = "00000000";
 const PATH_KEY = "uhf-agent.batch.path";
 const PROGRESS_KEY = "uhf-agent.batch.progress";
 
-type Step = "password" | "epc" | "reserved" | "lock";
-const STEP_TEXT: Record<Step, string> = {
+export type Step = "password" | "epc" | "reserved" | "lock";
+export const STEP_TEXT: Record<Step, string> = {
   password: "Đọc mật khẩu hiện tại",
   epc: "Ghi EPC",
   reserved: "Ghi Kill/Access",
@@ -52,7 +52,7 @@ const ERRORS: Record<string, string> = {
   zero_password: "Access đang là 00000000",
 };
 
-class StepError extends Error {
+export class StepError extends Error {
   constructor(
     readonly step: Step,
     message: string,
@@ -88,7 +88,7 @@ async function tryRead(tid: string, password: string): Promise<ReservedResult | 
 }
 
 /** Cả quy trình cho một thẻ: tìm mật khẩu hiện tại, ghi EPC, ghi Kill/Access, khoá. */
-async function processTag(tid: string, epc: string, onStep: (step: Step) => void) {
+export async function processTag(tid: string, epc: string, onStep: (step: Step) => void) {
   onStep("password");
   // Đọc bằng 00000000 được khi Reserved chưa khoá, và lấy luôn Access hiện tại. Đã khoá thì thử mật khẩu mới.
   let current = await tryRead(tid, ZERO);

@@ -106,6 +106,7 @@ public class UHFMainActivity extends BaseTabFragmentActivity implements ScannerL
         addTab(getString(R.string.uhf_msg_tab_scan), UHFReadTagFragment.class);
         addTab(getString(R.string.uhf_msg_tab_read), UHFReadFragment.class);
         addTab(getString(R.string.uhf_msg_tab_write), UHFWriteFragment.class);
+        addTab(getString(R.string.nfc_tab), com.example.uhf.fragment.NfcWriteFragment.class);
 
         mTabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
@@ -223,6 +224,9 @@ public class UHFMainActivity extends BaseTabFragmentActivity implements ScannerL
                     runReservedCommand(command);
                 } else if (command.startsWith("write epc ")) {
                     runEpcWrite(command);
+                } else if (command.startsWith("nfc write ") || command.equals("nfc cancel")) {
+                    // Lệnh BLE đến từ thread của Bluetooth: đổi tab phải chạy trên main.
+                    runOnUiThread(() -> runNfcCommand(command));
                 } else if (command.startsWith("start reserved ")) {
                     String arg = command.substring("start reserved ".length()).trim().toUpperCase(java.util.Locale.US);
                     if (arg.equals("OFF") || arg.matches("[0-9A-F]{8}")) {
@@ -557,6 +561,43 @@ public class UHFMainActivity extends BaseTabFragmentActivity implements ScannerL
         } else {
             bridge.sendStatus(loopFlag);
         }
+    }
+
+    /**
+     * "nfc write CARD_ID": mở tab Ghi NFC, chờ chạm thẻ rồi ghi cardId vào chip DESFire; kết quả về qua nfc_result.
+     * "nfc cancel": huỷ lượt đang chờ.
+     */
+    private void runNfcCommand(String command) {
+        Fragment existing = fm.findFragmentByTag(getString(R.string.nfc_tab));
+        if (command.equals("nfc cancel")) {
+            if (existing instanceof com.example.uhf.fragment.NfcWriteFragment) {
+                ((com.example.uhf.fragment.NfcWriteFragment) existing).cancelRemote();
+            }
+            return;
+        }
+        String cardId = com.example.uhf.nfc.ZenDesfireCard.normalizeCardId(command.substring("nfc write ".length()));
+        if (cardId == null) {
+            bridge.sendNfcResult(command.substring("nfc write ".length()).trim(), false, null, "invalid_card_id", null);
+            return;
+        }
+        if (loopFlag) {
+            bridge.sendNfcResult(cardId, false, null, "busy_scanning", null);
+            return;
+        }
+        if (!getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) {
+            bridge.sendNfcResult(cardId, false, null, "app_not_in_foreground", null);
+            return;
+        }
+        int index = tabTitles.indexOf(getString(R.string.nfc_tab));
+        mTabLayout.getTabAt(index).select();
+        fm.executePendingTransactions();
+        Fragment fragment = fm.findFragmentByTag(getString(R.string.nfc_tab));
+        if (!(fragment instanceof com.example.uhf.fragment.NfcWriteFragment)) {
+            bridge.sendNfcResult(cardId, false, null, "nfc_unavailable", null);
+            return;
+        }
+        ((com.example.uhf.fragment.NfcWriteFragment) fragment).startRemoteWrite(cardId,
+                (ok, uid, error, message) -> bridge.sendNfcResult(cardId, ok, uid, error, message));
     }
 
     private UHFReadTagFragment getReadTagFragment() {

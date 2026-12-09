@@ -15,7 +15,9 @@ export type ReservedCommand =
   | `unlock reserved ${string}`
   /** Ghi EPC mới cho thẻ theo TID: "write epc TID PWD EPC". */
   | `write epc ${string}`;
-export type BridgeCommand = "start" | "start tid" | "stop" | "status" | "settings" | StartReservedCommand | ReservedCommand | SetCommand;
+/** Ghi cardId (UUID) vào chip NFC DESFire: app mở tab Ghi NFC và chờ chạm thẻ. "nfc cancel" huỷ lượt đang chờ. */
+export type NfcCommand = `nfc write ${string}` | "nfc cancel";
+export type BridgeCommand = "start" | "start tid" | "stop" | "status" | "settings" | StartReservedCommand | ReservedCommand | SetCommand | NfcCommand;
 
 /** Mã vùng tần số theo SDK, giống tab Cài đặt trong app. */
 export type Region = 1 | 2 | 4 | 8 | 22 | 50 | 51 | 52 | 128;
@@ -127,6 +129,18 @@ export interface ReservedResultMessage {
   err_code?: number;
 }
 
+/** Kết quả lệnh "nfc write": chỉ dùng ở agent cạnh máy quét, không gửi lên server. */
+export interface NfcResultMessage {
+  type: "nfc_result";
+  card_id: string;
+  ok: boolean;
+  /** UID chip NFC khi ghi xong. */
+  uid?: string;
+  /** cancelled, timeout, tag_lost, busy_scanning, app_not_in_foreground, nfc_disabled, write_error… */
+  error?: string;
+  message?: string;
+}
+
 export interface ErrorMessage {
   type: "error";
   message: string;
@@ -140,6 +154,7 @@ export type DeviceMessage =
   | SettingsMessage
   | SettingsErrorMessage
   | ReservedResultMessage
+  | NfcResultMessage
   | ErrorMessage;
 
 export type ConnectionState =

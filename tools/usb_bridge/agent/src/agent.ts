@@ -4,6 +4,7 @@ import WebSocket from "ws";
 import type {
   BridgeCommand,
   ReservedResultMessage,
+  NfcResultMessage,
   CheckInMode,
   ConnectionState,
   DeviceDownlink,
@@ -51,6 +52,7 @@ export interface AgentEvents {
   settingsError: [key: string, error: string];
   /** Kết quả đọc/ghi Reserved, chỉ ở máy này (không gửi lên server). */
   reservedResult: [result: ReservedResultMessage];
+  nfcResult: [result: NfcResultMessage];
 }
 
 let bluetoothLoaded = false;
@@ -275,6 +277,23 @@ export class Agent extends EventEmitter<AgentEvents> {
     return null;
   }
 
+  /**
+   * Nhờ app ghi cardId vào chip NFC: app mở tab Ghi NFC và chờ chạm thẻ. App phải mở và không quét.
+   * @returns thông báo lỗi, null nếu đã gửi; kết quả về qua sự kiện nfcResult.
+   */
+  nfcWrite(cardId: string): string | null {
+    if (this.state === "scanning") return "Dừng quét trước khi ghi NFC.";
+    if (this.state !== "app_ready") return "App UHF chưa mở.";
+    const id = cardId.trim().toLowerCase();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(id)) return "cardId phải là UUID.";
+    this.sendToApp(`nfc write ${id}`);
+    return null;
+  }
+
+  nfcCancel() {
+    this.sendToApp("nfc cancel");
+  }
+
   private sendToApp(command: BridgeCommand) {
     if (!this.bridge) return;
     // Không ghi mật khẩu vào nhật ký: che mọi cụm 8 hex sau "reserved", chừa TID.
@@ -317,6 +336,10 @@ export class Agent extends EventEmitter<AgentEvents> {
       // Mật khẩu thẻ đọc/ghi được chỉ ở máy này: không ghi log, không gửi lên server.
       if (message.type === "reserved_result") {
         this.emit("reservedResult", message);
+        return;
+      }
+      if (message.type === "nfc_result") {
+        this.emit("nfcResult", message);
         return;
       }
       this.onAppMessage(message);
